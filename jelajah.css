@@ -1,0 +1,34 @@
+/* ===== Khusus halaman Jelajah ===== */
+.hero {
+  margin-bottom: 20px;
+}
+
+.page-jelajah .main { 
+  padding-top: 22px; 
+}
+
+.page-jelajah .main > section {
+  margin-inline: auto;
+}
+
+.page-head { margin-bottom: 16px; }
+.page-head h1 {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+/* Kartu lebih besar dibanding di beranda */
+.page-jelajah .cards { gap: 18px; }
+.page-jelajah .card-cover { min-height: 150px; }
+.page-jelajah .card-body { padding: 14px 14px 20px; }
+.page-jelajah .card h3 { font-size: 18px; margin-bottom: 14px; }
+.page-jelajah .tag { font-size: 12px; }
+.page-jelajah .progress-info { font-size: 12px; }
+.page-jelajah .bar { height: 5px; }
+
+/* Gaya untuk layar sempit */
+@media (max-width: 960px) {
+  .page-jelajah .card-cover { height: 90px; }
+}

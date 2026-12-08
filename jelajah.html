@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jelajah - Mathventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="./asset/Logo-MATHVENTURE.png">
+  <link rel="stylesheet" href="style.css">
+  <!-- jelajah.css = gaya khusus halaman ini -->
+  <link rel="stylesheet" href="jelajah.css">
+</head>
+<body class="page-jelajah">
+
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M7 4v6M4 7h6"/><path d="M15 15l5 5M20 15l-5 5"/></svg>
+      </span>
+      <span class="brand-text">MATH<span>VENTURE</span></span>
+    </a>
+    <div class="topbar-actions">
+      <button class="icon-btn sound-btn" data-sound-toggle aria-label="Suara" aria-pressed="false">
+        <svg class="sound-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path class="wave" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/><path class="mute-line" d="M16 9l5 6M21 9l-5 6"/></svg>
+      </button>
+      <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Menu hamburger (hanya tampil di layar kecil) -->
+    <div class="mobile-menu" id="mobile-menu">
+      <nav aria-label="Menu seluler">
+        <a href="index.html" class="mm-link"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Beranda</a>
+        <a href="jelajah.html" class="mm-link active" aria-current="page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Petualangan</a>
+        <a href="maskot.html" class="mm-link"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>Maskot</a>
+      </nav>
+      <div class="mm-divider"></div>
+      <button class="mm-sound" data-sound-toggle aria-pressed="false">
+        <svg class="sound-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path class="wave" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/><path class="mute-line" d="M16 9l5 6M21 9l-5 6"/></svg>
+        Suara
+        <span class="mm-state">Nyala</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" aria-label="Menu utama">
+      <a href="index.html" class="nav-item">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
+        Beranda
+      </a>
+      <a href="jelajah.html" class="nav-item active" aria-current="page">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span>
+        Jelajah
+      </a>
+      <a href="maskot.html" class="nav-item">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></span>
+        Maskot
+      </a>
+    </nav>
+
+    <div class="content">
+      <main class="main">
+        <section class="hero">
+          <span class="circle c1"></span>
+          <span class="circle c2"></span>
+          <span class="circle c3"></span>
+          <div class="hero-inner">
+            <span class="pill">DUNIA PETUALANGAN</span>
+            <h1>Halo, Petualang!<br><em>Siap bertualang?</em></h1>
+            <p>Mari berpetualang di banyak dunia berbeda.</p>
+          </div>
+        </section>
+
+        <section class="cards">
+          <a href="#" class="card card-green">
+            <div class="card-cover"></div>
+            <div class="card-body">
+              <span class="tag">PENJUMLAHAN</span>
+              <h3>Hutan Ceria</h3>
+              <div class="progress-info"><span>Soal 1 dari 5</span><span>80%</span></div>
+              <div class="bar"><span style="width:20%"></span></div>
+            </div>
+          </a>
+          <a href="#" class="card card-blue">
+            <div class="card-cover"></div>
+            <div class="card-body">
+              <span class="tag">PENGURANGAN</span>
+              <h3>Laut Ajaib</h3>
+              <div class="progress-info"><span>Soal 5 dari 5</span><span>60%</span></div>
+              <div class="bar"><span style="width:100%"></span></div>
+            </div>
+          </a>
+          <a href="#" class="card card-orange">
+            <div class="card-cover"></div>
+            <div class="card-body">
+              <span class="tag">PERKALIAN</span>
+              <h3>Gunung Hebat</h3>
+              <div class="progress-info"><span>Soal 3 dari 5</span><span>30%</span></div>
+              <div class="bar"><span style="width:60%"></span></div>
+            </div>
+          </a>
+          <a href="#" class="card card-purple">
+            <div class="card-cover"></div>
+            <div class="card-body">
+              <span class="tag">PEMBAGIAN</span>
+              <h3>Luar Angkasa</h3>
+              <div class="progress-info"><span>Soal 2 dari 5</span><span>10%</span></div>
+              <div class="bar"><span style="width:40%"></span></div>
+            </div>
+          </a>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="brand">
+              <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M7 4v6M4 7h6"/><path d="M15 15l5 5M20 15l-5 5"/></svg></span>
+              <span class="brand-text">MATH<span>VENTURE</span></span>
+            </a>
+            <p>Petualangan matematika yang membuat anak belajar sambil bermain.</p>
+          </div>
+          <div class="footer-links">
+            <h4>Jelajahi</h4>
+            <a href="index.html">Beranda</a>
+            <a href="jelajah.html">Petualangan</a>
+            <a href="maskot.html">Maskot</a>
+          </div>
+          <div class="safe-box">
+            <span class="safe-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span>
+            <div><strong>Aman untuk anak</strong><p>Tanpa iklan dan tanpa tautan keluar.</p></div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Mathventure. Dibuat untuk petualang kecil Indonesia.</span>
+          <span class="legal"><a href="#">Privasi</a><a href="#">Ketentuan</a></span>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
