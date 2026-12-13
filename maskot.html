@@ -7,10 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="./asset/Logo-MATHVENTURE.png">
-  <link rel="stylesheet" href="style.css">
-  <!-- maskot.css = gaya khusus halaman ini -->
-  <link rel="stylesheet" href="maskot.css">
+  <link rel="icon" type="image/png" href="./asset/material/Logo-MATHVENTURE.png">
+  <link rel="stylesheet" href="./asset/style.css">
+  <link rel="stylesheet" href="./asset/maskot.css">
 </head>
 <body class="page-maskot">
 
@@ -21,10 +20,21 @@
       </span>
       <span class="brand-text">MATH<span>VENTURE</span></span>
     </a>
+
     <div class="topbar-actions">
       <button class="icon-btn sound-btn" data-sound-toggle aria-label="Suara" aria-pressed="false">
         <svg class="sound-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path class="wave" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/><path class="mute-line" d="M16 9l5 6M21 9l-5 6"/></svg>
       </button>
+
+      <!-- Teman petualang terpilih -->
+      <div class="companion">
+        <span class="companion-avatar"><img src="" alt="Momo si Naga"></span>
+        <span class="companion-text">
+          <small>Teman Petualang</small>
+          <strong>Momo si Naga</strong>
+        </span>
+      </div>
+
       <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
         <span></span><span></span><span></span>
       </button>
@@ -32,9 +42,17 @@
 
     <!-- Menu hamburger (hanya tampil di layar kecil) -->
     <div class="mobile-menu" id="mobile-menu">
+      <div class="mm-profile">
+        <span class="companion-avatar"><img src="" alt="Momo si Naga"></span>
+        <span class="companion-text">
+          <small>Teman Petualang</small>
+          <strong>Momo si Naga</strong>
+        </span>
+      </div>
+      <div class="mm-divider"></div>
       <nav aria-label="Menu seluler">
         <a href="index.html" class="mm-link"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Beranda</a>
-        <a href="jelajah.html" class="mm-link"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Petualangan</a>
+        <a href="jelajah.html" class="mm-link"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Jelajah</a>
         <a href="maskot.html" class="mm-link active" aria-current="page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>Maskot</a>
       </nav>
       <div class="mm-divider"></div>
@@ -66,49 +84,76 @@
       <main class="main">
 
         <!-- HERO -->
-         <section class="hero">
+        <section class="hero">
           <span class="circle c1"></span>
           <span class="circle c2"></span>
-          <span class="circle c3"></span>
           <div class="hero-inner">
-            <span class="pill">KOLEKSI MASKOT</span>
+            <span class="pill">TEMAN PETUALANGANMU</span>
             <h1>Koleksi Maskot<br><em>Pilih Teman Petualanganmu!</em></h1>
-            <p>Setiap maskot menemanimu menyelesaikan soal dan membuka dunia baru.</p>
+            <p>Kumpulkan teman-teman baru dan pilih siapa yang akan menemanimu menaklukkan dunia matematika.</p>
           </div>
         </section>
 
         <!-- DAFTAR MASKOT -->
         <section class="mascot-grid">
 
-          <article class="mascot-card m-green">
-            <div class="mascot-cover">
-              <!-- <span class="badge-selected">DIPILIH</span> -->
-            </div>
+          <!-- Maskot yang sedang dipakai -->
+          <article data-mascot="momo" class="mascot-card m-green is-selected">
+            <div class="mascot-cover"><img src="./asset/maskot/momo.jpeg" alt="Momo si Naga Mungil"></div>
             <div class="mascot-body">
-              <h3>Kiko si Kelinci</h3>
-              <p>Cepat berhitung dan selalu semangat.</p>
-              <div class="mascot-stats" style="color: #7700ff;"><span>Epic</span></div>
-              <button class="btn-mascot btn-use">Pakai</button>
-              <!-- <button class="btn-mascot btn-current" disabled>Sedang dipakai</button> -->
+              <h3>Momo si Naga Mungil</h3>
+              <p>Bayi naga berwarna hijau mint dengan sayap kecil di punggung dan tanduk mungil berwarna kuning pastel. Ia memakai kacamata bulat besar yang sering melorot ke ujung hidungnya.</p>
+              <div class="mascot-stats rarity-legend"><span>Legend</span></div>
+              <button class="btn-mascot btn-current" disabled>Sedang dipakai</button>
             </div>
           </article>
 
-          <article class="mascot-card m-blue">
-            <div class="mascot-cover"></div>
+          <article data-mascot="bibo" class="mascot-card m-blue">
+            <div class="mascot-cover"><img src="./asset/maskot/bibo.jpeg" alt="Bibo si Robot Kalkulator"></div>
             <div class="mascot-body">
-              <h3>Bimo si Beruang</h3>
-              <p>Kuat dan sabar menghadapi soal sulit.</p>
-              <div class="mascot-stats" style="color: #ff9900;"><span>Rare</span></div>
+              <h3>Bibo si Robot Kalkulator</h3>
+              <p>Robot mini berbentuk bulat berwarna biru langit dan putih. Wajahnya adalah layar LED yang bisa berubah ekspresi, dan di atas kepalanya ada antena kecil yang berkedip-kedip.</p>
+              <div class="mascot-stats rarity-rare"><span>Rare</span></div>
               <button class="btn-mascot btn-use">Pakai</button>
             </div>
           </article>
 
-          <article class="mascot-card m-purple">
-            <div class="mascot-cover"></div>
+          <article data-mascot="kiki" class="mascot-card m-peach">
+            <div class="mascot-cover"><img src="./asset/maskot/kiki.jpeg" alt="Kiki si Kelinci Penjelajah"></div>
             <div class="mascot-body">
-              <h3>Luna si Bintang</h3>
-              <p>Pandai menemukan jawaban di antara bintang.</p>
-              <div class="mascot-stats" style="color: #ff0000;"><span>Legend</span></div>
+              <h3>Kiki si Kelinci Penjelajah</h3>
+              <p>Kelinci putih dengan telinga panjang yang selalu tegak dan lincah. Ia mengenakan syal merah, membawa ransel berbentuk wortel, dan suka menjelajah tempat baru.</p>
+              <div class="mascot-stats rarity-epic"><span>Epic</span></div>
+              <button class="btn-mascot btn-use">Pakai</button>
+            </div>
+          </article>
+
+          <article data-mascot="pip" class="mascot-card m-orange">
+            <div class="mascot-cover"><img src="./asset/maskot/pip.jpeg" alt="Pip si Kucing Detektif"></div>
+            <div class="mascot-body">
+              <h3>Pip si Kucing Detektif</h3>
+              <p>Kucing oranye berbulu lembut dengan topi detektif dan jubah cokelat. Ia membawa kaca pembesar dan selalu siap memecahkan misteri di balik setiap soal.</p>
+              <div class="mascot-stats rarity-epic"><span>Epic</span></div>
+              <button class="btn-mascot btn-use">Pakai</button>
+            </div>
+          </article>
+
+          <article data-mascot="tobi" class="mascot-card m-lime">
+            <div class="mascot-cover"><img src="./asset/maskot/tobi.jpeg" alt="Tobi si Kura-Kura Penjaga Waktu"></div>
+            <div class="mascot-body">
+              <h3>Tobi si Kura-Kura Penjaga Waktu</h3>
+              <p>Kura-kura kecil berwarna hijau dengan dasi kupu-kupu merah. Ia membawa jam saku kecil dan buku catatan, serta sabar mengajarimu berhitung dengan tenang.</p>
+              <div class="mascot-stats rarity-rare"><span>Rare</span></div>
+              <button class="btn-mascot btn-use">Pakai</button>
+            </div>
+          </article>
+
+          <article data-mascot="lala" class="mascot-card m-purple">
+            <div class="mascot-cover"><img src="./asset/maskot/lala.jpeg" alt="Lala si Penyihir Cilik"></div>
+            <div class="mascot-body">
+              <h3>Lala si Penyihir Cilik</h3>
+              <p>Gadis kecil berambut ungu dengan topi penyihir dan jubah berbintang. Ia memegang tongkat sihir yang bisa mengubah angka menjadi petualangan seru.</p>
+              <div class="mascot-stats rarity-legend"><span>Legend</span></div>
               <button class="btn-mascot btn-use">Pakai</button>
             </div>
           </article>
@@ -128,7 +173,7 @@
           <div class="footer-links">
             <h4>Jelajahi</h4>
             <a href="index.html">Beranda</a>
-            <a href="jelajah.html">Petualangan</a>
+            <a href="jelajah.html">Jelajah</a>
             <a href="maskot.html">Maskot</a>
           </div>
           <div class="safe-box">

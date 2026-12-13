@@ -7,10 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="./asset/Logo-MATHVENTURE.png">
-  <link rel="stylesheet" href="style.css">
-  <!-- jelajah.css = gaya khusus halaman ini -->
-  <link rel="stylesheet" href="jelajah.css">
+  <link rel="icon" type="image/png" href="./asset/material/Logo-MATHVENTURE.png">
+  <link rel="stylesheet" href="./asset/style.css">
+  <link rel="stylesheet" href="./asset/jelajah.css">
 </head>
 <body class="page-jelajah">
 
@@ -21,10 +20,21 @@
       </span>
       <span class="brand-text">MATH<span>VENTURE</span></span>
     </a>
+
     <div class="topbar-actions">
       <button class="icon-btn sound-btn" data-sound-toggle aria-label="Suara" aria-pressed="false">
         <svg class="sound-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path class="wave" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/><path class="mute-line" d="M16 9l5 6M21 9l-5 6"/></svg>
       </button>
+
+      <!-- Teman petualang terpilih -->
+      <div class="companion">
+        <span class="companion-avatar"><img src="" alt="Momo si Naga"></span>
+        <span class="companion-text">
+          <small>Teman Petualang</small>
+          <strong>Momo si Naga</strong>
+        </span>
+      </div>
+
       <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
         <span></span><span></span><span></span>
       </button>
@@ -32,9 +42,17 @@
 
     <!-- Menu hamburger (hanya tampil di layar kecil) -->
     <div class="mobile-menu" id="mobile-menu">
+      <div class="mm-profile">
+        <span class="companion-avatar"><img src="" alt="Momo si Naga"></span>
+        <span class="companion-text">
+          <small>Teman Petualang</small>
+          <strong>Momo si Naga</strong>
+        </span>
+      </div>
+      <div class="mm-divider"></div>
       <nav aria-label="Menu seluler">
         <a href="index.html" class="mm-link"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Beranda</a>
-        <a href="jelajah.html" class="mm-link active" aria-current="page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Petualangan</a>
+        <a href="jelajah.html" class="mm-link active" aria-current="page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Jelajah</a>
         <a href="maskot.html" class="mm-link"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>Maskot</a>
       </nav>
       <div class="mm-divider"></div>
@@ -67,49 +85,48 @@
         <section class="hero">
           <span class="circle c1"></span>
           <span class="circle c2"></span>
-          <span class="circle c3"></span>
           <div class="hero-inner">
             <span class="pill">DUNIA PETUALANGAN</span>
-            <h1>Halo, Petualang!<br><em>Siap bertualang?</em></h1>
+            <h1>Halo, Petualang!<br><em>Sudah siap bertualang?</em></h1>
             <p>Mari berpetualang di banyak dunia berbeda.</p>
           </div>
         </section>
 
         <section class="cards">
-          <a href="#" class="card card-green">
-            <div class="card-cover"></div>
+          <a href="persiapan_hutan_ceria.html" class="card card-green">
+            <div class="card-cover"><img src="./asset/jelajah/Hutan_Ceria.jpg" alt="Hutan Ceria"></div>
             <div class="card-body">
               <span class="tag">PENJUMLAHAN</span>
               <h3>Hutan Ceria</h3>
-              <div class="progress-info"><span>Soal 1 dari 5</span><span>80%</span></div>
-              <div class="bar"><span style="width:20%"></span></div>
+              <div class="progress-info"><span>Level 8 dari 10</span><span>80%</span></div>
+              <div class="bar"><span style="width:80%"></span></div>
             </div>
           </a>
-          <a href="#" class="card card-blue">
-            <div class="card-cover"></div>
+          <a href="persiapan_laut_ajaib.html" class="card card-blue">
+            <div class="card-cover"><img src="./asset/jelajah/Laut_Ajaib.jpg" alt="Laut Ajaib"></div>
             <div class="card-body">
               <span class="tag">PENGURANGAN</span>
               <h3>Laut Ajaib</h3>
-              <div class="progress-info"><span>Soal 5 dari 5</span><span>60%</span></div>
-              <div class="bar"><span style="width:100%"></span></div>
-            </div>
-          </a>
-          <a href="#" class="card card-orange">
-            <div class="card-cover"></div>
-            <div class="card-body">
-              <span class="tag">PERKALIAN</span>
-              <h3>Gunung Hebat</h3>
-              <div class="progress-info"><span>Soal 3 dari 5</span><span>30%</span></div>
+              <div class="progress-info"><span>Level 6 dari 10</span><span>60%</span></div>
               <div class="bar"><span style="width:60%"></span></div>
             </div>
           </a>
-          <a href="#" class="card card-purple">
-            <div class="card-cover"></div>
+          <a href="persiapan_hutan_gunung_hebat.html" class="card card-orange">
+            <div class="card-cover"><img src="./asset/jelajah/Gunung_Hebat.jpg" alt="Gunung Hebat"></div>
+            <div class="card-body">
+              <span class="tag">PERKALIAN</span>
+              <h3>Gunung Hebat</h3>
+              <div class="progress-info"><span>Level 3 dari 10</span><span>30%</span></div>
+              <div class="bar"><span style="width:30%"></span></div>
+            </div>
+          </a>
+          <a href="persiapan_hutan_luar_angkasa.html" class="card card-purple">
+            <div class="card-cover"><img src="./asset/jelajah/Luar_Angkasa.jpg" alt="Luar Angkasa"></div>
             <div class="card-body">
               <span class="tag">PEMBAGIAN</span>
               <h3>Luar Angkasa</h3>
-              <div class="progress-info"><span>Soal 2 dari 5</span><span>10%</span></div>
-              <div class="bar"><span style="width:40%"></span></div>
+              <div class="progress-info"><span>Level 1 dari 10</span><span>10%</span></div>
+              <div class="bar"><span style="width:10%"></span></div>
             </div>
           </a>
         </section>
@@ -127,7 +144,7 @@
           <div class="footer-links">
             <h4>Jelajahi</h4>
             <a href="index.html">Beranda</a>
-            <a href="jelajah.html">Petualangan</a>
+            <a href="jelajah.html">Jelajah</a>
             <a href="maskot.html">Maskot</a>
           </div>
           <div class="safe-box">

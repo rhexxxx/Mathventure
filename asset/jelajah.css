@@ -1,0 +1,35 @@
+/* ===== Khusus halaman Jelajah ===== */
+.page-jelajah .main { padding-top: 22px; }
+
+.page-jelajah .hero {
+  margin-bottom: 20px;
+  background: rgba(201, 236, 253, .9);
+  padding: 34px 32px 36px;
+}
+.page-jelajah .hero .circle::after { background: #c3e7fa; }
+.page-jelajah .hero .pill { background: #3d9bf0; color: #fff; }
+.page-jelajah .hero h1 { font-size: 32px; margin: 10px 0 10px; }
+.page-jelajah .hero h1 em { color: #3d9bf0; }
+.page-jelajah .hero p { font-size: 12px; margin-bottom: 0; }
+
+.page-jelajah .main > section { margin-inline: auto; }
+
+/* Kartu lebih besar dibanding di beranda */
+.page-jelajah .cards { gap: 18px; }
+.page-jelajah .card-cover { height: 170px; }
+.page-jelajah .card-body { padding: 14px 16px 20px; }
+.page-jelajah .card h3 { font-size: 18px; margin-bottom: 14px; }
+.page-jelajah .tag { font-size: 11px; }
+.page-jelajah .progress-info { font-size: 12px; }
+.page-jelajah .bar { height: 5px; }
+
+/* Gaya untuk layar sempit */
+@media (max-width: 960px) {
+  .page-jelajah .card-cover { height: 120px; }
+}
+
+@media (max-width: 600px) {
+  .page-jelajah .card-cover { height: 150px; }
+  .page-jelajah .hero { padding: 28px 22px 30px; }
+  .page-jelajah .hero h1 { font-size: 26px; }
+}
