@@ -192,10 +192,11 @@
 
 // Musik latar (semua halaman utama), mengikuti tombol Suara
 (function () {
-  var SRC = './asset/music/Math_Adventure_Loop.mp3';
-  var VOLUME = 0.35;
+  var DEFAULT_SRC = './asset/music/Math_Adventure_Loop.mp3';
+  var SRC = document.body.getAttribute('data-music') || DEFAULT_SRC;
+  var VOLUME = parseFloat(document.body.getAttribute('data-music-volume')) || 0.35;
   var MUTE_KEY = 'mathventure-muted';
-  var POS_KEY = 'mathventure-music-pos';
+  var POS_KEY = 'mathventure-music-pos:' + SRC;   // posisi disimpan per lagu
 
   var audio = new Audio(SRC);
   audio.loop = true;
