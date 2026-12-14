@@ -39,8 +39,8 @@
 .seg.miss { background: #ef5d73; }
 
 .meta-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 8px; font-size: 12px; }
-.world-label { color: var(--navy, #22344a); font-weight: 700; }
-.level-label { font-family: var(--font-head, "Baloo 2", sans-serif); font-size: 30px; color: var(--navy, #22344a); }
+.world-label { color: #ffff; font-weight: 700; }
+.level-label { font-family: var(--font-head, "Baloo 2", sans-serif); font-size: 30px; color: #ffff; }
 .hearts { display: flex; gap: 4px; justify-content: flex-end; }
 .heart { width: 18px; height: 18px; fill: #ef5d73; transition: fill .3s, transform .3s; }
 .heart.lost { fill: #8d939c; transform: scale(.88); }
@@ -146,11 +146,6 @@
   .answers { grid-template-columns: 1fr; gap: 12px; }
   .meta-row { grid-template-columns: 1fr auto; }
   .world-label { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ans, .q-feedback, .dialog, .star, .heart, .ans.wrong { animation: none !important; transition: none !important; }
-  .video-bg { display: none; }
-  body.game-page { background: url("./material/poster-hutan.jpg") center / cover fixed; }
 }
 
 /* ===== Halaman hasil akhir (layar penuh) ===== */

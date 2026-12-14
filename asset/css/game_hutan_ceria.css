@@ -147,11 +147,6 @@
   .meta-row { grid-template-columns: 1fr auto; }
   .world-label { display: none; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .ans, .q-feedback, .dialog, .star, .heart, .ans.wrong { animation: none !important; transition: none !important; }
-  .video-bg { display: none; }
-  body.game-page { background: url("./material/poster-hutan.jpg") center / cover fixed; }
-}
 
 /* ===== Halaman hasil akhir (layar penuh) ===== */
 body.is-finished { overflow: hidden; }
