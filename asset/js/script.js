@@ -260,63 +260,95 @@
   play(); // coba langsung; jika diblokir, akan mulai saat interaksi pertama
 })();
 
-
 /* Halaman persiapan: validasi nama pemain, simpan, lalu pindah ke kuis */
 (function () {
   'use strict';
 
-  var NAME_KEY = 'mathventure-player-name';   // harus sama dengan di game.js
-  var NEXT_PAGE = 'kuis_hutan_ceria.html';    // halaman kuis tujuan
+  var NAME_KEY = 'mathventure-player-name';
   var MAX_LEN = 20;
 
   var form = document.querySelector('.prep-form');
   if (!form) return;
+
   var input = form.querySelector('#nama-petualang');
   var box = form.querySelector('.prep-input');
   var hint = form.querySelector('.prep-hint');
   var defaultHint = hint ? hint.textContent : '';
 
-  // Rapikan nama: spasi ganda dihapus, simbol < > dibuang, dipotong sesuai batas
+  // Ambil halaman kuis tujuan dari atribut HTML
+  var NEXT_PAGE = form.dataset.nextPage;
+
+  // Rapikan nama pemain
   function clean(v) {
-    return v.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, MAX_LEN);
+    return v.replace(/[<>]/g, '')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .slice(0, MAX_LEN);
   }
 
+  // Tampilkan pesan kesalahan
   function showError(msg) {
-    hint.textContent = msg;
-    hint.classList.add('is-error');
-    box.classList.add('is-error');
+    if (hint) {
+      hint.textContent = msg;
+      hint.classList.add('is-error');
+    }
+
+    if (box) box.classList.add('is-error');
+
     input.setAttribute('aria-invalid', 'true');
     input.focus();
   }
+
+  // Hapus pesan kesalahan
   function clearError() {
-    hint.textContent = defaultHint;
-    hint.classList.remove('is-error');
-    box.classList.remove('is-error');
+    if (hint) {
+      hint.textContent = defaultHint;
+      hint.classList.remove('is-error');
+    }
+
+    if (box) box.classList.remove('is-error');
+
     input.removeAttribute('aria-invalid');
   }
 
-  // Isi otomatis jika pemain pernah memasukkan nama
+  // Isi otomatis nama pemain yang pernah disimpan
   try {
     var saved = localStorage.getItem(NAME_KEY);
     if (saved) input.value = saved;
-  } catch (e) { /* penyimpanan tidak tersedia */ }
+  } catch (e) {
+    // Penyimpanan tidak tersedia
+  }
 
   input.addEventListener('input', clearError);
 
-  // Menangkap klik tombol maupun tombol Enter
+  // Proses ketika tombol diklik atau Enter ditekan
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+
     var name = clean(input.value);
+
     if (!name) {
       showError('Ketik namamu dulu ya, petualang!');
       return;
     }
+
+    if (!NEXT_PAGE) {
+      showError('Halaman kuis belum ditentukan.');
+      return;
+    }
+
     input.value = name;
-    try { localStorage.setItem(NAME_KEY, name); } catch (err) { /* tetap lanjut main */ }
+
+    try {
+      localStorage.setItem(NAME_KEY, name);
+    } catch (err) {
+      // Tetap lanjut bermain
+    }
+
     window.location.href = NEXT_PAGE;
   });
-})();
 
+})();
 
 /* ==========================================================
    Progres kartu dunia (beranda / jelajah)

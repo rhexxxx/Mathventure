@@ -11,6 +11,12 @@
   --text: #22344a;
   --muted: #6b7785;
   --line: rgba(34, 52, 74, .08);
+  --blue: #35A7FF;
+  --blue-dark: #2b86c5;
+  --orange: #FF9F43;
+  --dark-orange: #d2802a;
+  --purple: #6f55c9;
+  --purple-dark: #5a3eb8;
 
   --font-head: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
   --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;

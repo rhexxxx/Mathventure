@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hutan Ceria - Kuis Penjumlahan | Mathventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="./asset/material/Logo-MATHVENTURE.png">
+  <link rel="stylesheet" href="./asset/css/style.css">
+  <link rel="stylesheet" href="./asset/css/game_luar_angkasa.css">
+</head>
+<body class="game-page" data-music="./asset/music/Outer_Space_Wonder_Loop.mp3">
+
+  <!-- Background video Laut Ajaib -->
+  <video class="video-bg" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+    <source src="./asset/kuis/background-angkasa.mp4" type="video/mp4">
+  </video>
+
+  <!-- BAR ATAS -->
+  <header class="game-top">
+    <button class="btn-exit" id="btnExit" type="button">Keluar</button>
+
+    <!-- Memakai class yang sama dengan header lain agar script.js bisa mengisi maskotnya -->
+    <div class="companion">
+      <span class="companion-avatar"><img src="" alt="Teman petualang"></span>
+      <span class="companion-text">
+        <small>Teman Petualang</small>
+        <strong>Momo si Naga</strong>
+      </span>
+    </div>
+
+    <div class="game-timer" aria-label="Waktu bermain"><time id="timer">00:00</time></div>
+  </header>
+
+  <main class="game">
+
+    <!-- PROGRES, LEVEL, NYAWA -->
+    <section class="game-meta" aria-label="Progres kuis">
+        <div class="meta-row">
+            <span class="world-label" id="worldLabel">Hutan Ceria · Penjumlahan</span>
+            <strong class="level-label" id="levelLabel">Level 1</strong>
+            <span class="hearts" id="hearts" aria-label="Nyawa tersisa"></span>
+        </div>
+        <div class="progress" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-label="Progres soal"></div>
+    </section>
+
+    <!-- KARTU SOAL -->
+    <section class="q-card" id="qCard">
+      <div class="q-image"><img id="qImg" src="" alt=""><span class="q-scene" id="scene"></span></div>
+
+      <div class="q-panel" id="qPanel">
+        <!-- Tampilan soal -->
+        <div class="q-body" id="qBody">
+          <span class="q-tag" id="qTag">Tantangan untuk Boro</span>
+          <h1 class="q-title" id="qTitle"></h1>
+          <p class="q-story" id="qStory"></p>
+          <div class="equation" id="equation" aria-label="Persamaan"></div>
+        </div>
+
+        <!-- Tampilan setelah menjawab -->
+        <div class="q-feedback" id="qFeedback" role="status" aria-live="polite" hidden>
+          <h2 id="fbTitle"></h2>
+          <div class="fb-number" id="fbNum"></div>
+          <p class="fb-hint" id="fbHint"></p>
+          <span class="fb-skip">Ketuk untuk lanjut</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PILIHAN JAWABAN -->
+    <section class="answers" id="answers" aria-label="Pilihan jawaban">
+      <button class="ans ans-a" type="button" data-i="0"><span class="key">A</span><span class="val"></span></button>
+      <button class="ans ans-b" type="button" data-i="1"><span class="key">B</span><span class="val"></span></button>
+      <button class="ans ans-c" type="button" data-i="2"><span class="key">C</span><span class="val"></span></button>
+    </section>
+  </main>
+
+  <!-- HALAMAN HASIL AKHIR (layar penuh) -->
+  <section class="finish" id="result" aria-labelledby="resTitle" hidden>
+    <span class="finish-ring ring-1" aria-hidden="true"></span>
+    <span class="finish-ring ring-2" aria-hidden="true"></span>
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+    <div class="finish-card">
+      <span class="finish-eyebrow" id="resEyebrow">Petualangan Selesai</span>
+      <h2 id="resTitle"></h2>
+      <p class="finish-sub" id="resSub"></p>
+
+      <div class="stars" id="resStars" role="img" aria-label=""></div>
+
+      <div class="finish-companion" id="resCompanion"></div>
+
+      <div class="finish-stats">
+        <div><small>Skor</small><strong id="resScore">0</strong></div>
+        <div><small>Jawaban benar</small><strong id="resCorrect"></strong></div>
+        <div><small>Waktu</small><strong id="resTime"></strong></div>
+      </div>
+
+      <div class="finish-actions">
+        <a class="btn-outline" href="index.html">Kembali ke beranda</a>
+        <button class="btn-primary" id="btnRetry" type="button">Main lagi</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONFIRMASI KELUAR -->
+  <div class="overlay" id="modalExit" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
+      <h2 id="exitTitle">Yakin mau keluar?</h2>
+      <p class="res-sub">Progres kuis yang sedang berjalan tidak akan tersimpan.</p>
+      <div class="res-actions">
+        <button class="btn-primary" id="btnStay" type="button">Lanjut main</button>
+        <a class="btn-ghost" href="jelajah.html">Keluar</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="./asset/js/script.js"></script>
+  <script src="./asset/js/hutan_ceria.js"></script>
+</body>
+</html>
