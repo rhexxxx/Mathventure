@@ -260,3 +260,132 @@
   play(); // coba langsung; jika diblokir, akan mulai saat interaksi pertama
 })();
 
+
+/* Halaman persiapan: validasi nama pemain, simpan, lalu pindah ke kuis */
+(function () {
+  'use strict';
+
+  var NAME_KEY = 'mathventure-player-name';   // harus sama dengan di game.js
+  var NEXT_PAGE = 'kuis_hutan_ceria.html';    // halaman kuis tujuan
+  var MAX_LEN = 20;
+
+  var form = document.querySelector('.prep-form');
+  if (!form) return;
+  var input = form.querySelector('#nama-petualang');
+  var box = form.querySelector('.prep-input');
+  var hint = form.querySelector('.prep-hint');
+  var defaultHint = hint ? hint.textContent : '';
+
+  // Rapikan nama: spasi ganda dihapus, simbol < > dibuang, dipotong sesuai batas
+  function clean(v) {
+    return v.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, MAX_LEN);
+  }
+
+  function showError(msg) {
+    hint.textContent = msg;
+    hint.classList.add('is-error');
+    box.classList.add('is-error');
+    input.setAttribute('aria-invalid', 'true');
+    input.focus();
+  }
+  function clearError() {
+    hint.textContent = defaultHint;
+    hint.classList.remove('is-error');
+    box.classList.remove('is-error');
+    input.removeAttribute('aria-invalid');
+  }
+
+  // Isi otomatis jika pemain pernah memasukkan nama
+  try {
+    var saved = localStorage.getItem(NAME_KEY);
+    if (saved) input.value = saved;
+  } catch (e) { /* penyimpanan tidak tersedia */ }
+
+  input.addEventListener('input', clearError);
+
+  // Menangkap klik tombol maupun tombol Enter
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = clean(input.value);
+    if (!name) {
+      showError('Ketik namamu dulu ya, petualang!');
+      return;
+    }
+    input.value = name;
+    try { localStorage.setItem(NAME_KEY, name); } catch (err) { /* tetap lanjut main */ }
+    window.location.href = NEXT_PAGE;
+  });
+})();
+
+
+/* ==========================================================
+   Progres kartu dunia (beranda / jelajah)
+   Tempel di bagian paling bawah script.js. Tidak perlu mengubah HTML.
+   Tiap kartu hanya membaca data dunianya sendiri:
+     href "persiapan_laut_ajaib.html"  ->  kunci "laut_ajaib"
+   ========================================================== */
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'mathventure-progress';
+  var DEFAULT_TOTAL = 5;
+
+  // Dunia yang kuisnya SUDAH jadi: kartunya selalu mengikuti progres nyata
+  // (sebelum dimainkan tampil "Belum dimulai"). Kartu dunia lain tetap memakai
+  // angka bawaan HTML sampai ada data kuisnya. Tambahkan kunci baru di sini.
+  var AKTIF = ['hutan_ceria'];
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function readAll() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; }
+    catch (e) { return {}; }
+  }
+
+  function worldKeyOf(card) {
+    var m = (card.getAttribute('href') || '').match(/persiapan_([a-z0-9_]+)\.html?$/i);
+    return m ? m[1] : null;
+  }
+
+  function paint(card, done, total) {
+    var pct = Math.round(done / total * 100);
+    var info = card.querySelectorAll('.progress-info span');
+    var bar = card.querySelector('.bar');
+    var fill = bar && bar.querySelector('span');
+
+    if (info[0]) info[0].textContent = done === 0 ? 'Belum dimulai' : (done === total ? 'Selesai' : 'Level ' + done + ' dari ' + total);
+    if (info[1]) info[1].textContent = pct + '%';
+
+    if (bar) {
+      bar.setAttribute('role', 'progressbar');
+      bar.setAttribute('aria-valuemin', '0');
+      bar.setAttribute('aria-valuemax', String(total));
+      bar.setAttribute('aria-valuenow', String(done));
+    }
+    if (fill) {
+      if (!reduceMotion) fill.style.transition = 'width .6s ease';
+      fill.style.width = pct + '%';
+    }
+  }
+
+  function render() {
+    var all = readAll();
+    var cards = document.querySelectorAll('a.card[href*="persiapan_"]');
+    Array.prototype.forEach.call(cards, function (card) {
+      var key = worldKeyOf(card);
+      if (!key) return;
+      var data = all[key];
+      if (!data && AKTIF.indexOf(key) === -1) return;          // belum ada kuisnya: biarkan
+
+      var total = data && data.total > 0 ? Math.floor(data.total) : DEFAULT_TOTAL;
+      var run = data && typeof data.run === 'number' ? Math.floor(data.run) : 0;
+      paint(card, Math.max(0, Math.min(total, run)), total);
+    });
+  }
+
+  render();
+  window.addEventListener('pageshow', render);              // kembali lewat tombol Back
+  window.addEventListener('storage', function (e) {         // progres berubah di tab lain
+    if (e.key === STORAGE_KEY) render();
+  });
+})();
