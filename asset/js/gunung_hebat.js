@@ -49,26 +49,36 @@ $(function () {
      answer     : indeks jawaban benar (0 = A, 1 = B, 2 = C)
      {nama} otomatis diganti nama maskot/pemain */
   var QUESTIONS = [
-    { scene: 'Kaki Gunung Berbatu',
+    {
+      scene: 'Kaki Gunung Berbatu',
       title: 'Kamu menyusun batu pijakan untuk mulai mendaki.',
       story: 'Ada 3 tumpukan batu di jalur pendakian. Setiap tumpukan berisi 2 batu besar. Berapa jumlah semua batu itu?',
-      nums: [3, 2], op: '*', options: [5, 6, 8], answer: 1 },
-    { scene: 'Kambing Gunung Lapar',
+      nums: [3, 2], op: '*', options: [5, 6, 8], answer: 1
+    },
+    {
+      scene: 'Kambing Gunung Lapar',
       title: 'Kambing gunung menghalangi jalan setapak yang sempit.',
       story: 'Kamu bertemu 4 ekor kambing gunung. Setiap kambing minta diberi 3 ikat rumput segar. Berapa ikat rumput yang kamu butuhkan?',
-      nums: [4, 3], op: '*', options: [7, 10, 12], answer: 2 },
-    { scene: 'Elang Pembawa Kunci',
+      nums: [4, 3], op: '*', options: [7, 10, 12], answer: 2
+    },
+    {
+      scene: 'Elang Pembawa Kunci',
       title: 'Sarang elang berada di tebing tinggi.',
       story: 'Ada 5 sarang elang di puncak tebing. Di setiap sarang terdapat 3 butir telur emas. Berapa total telur emas semuanya?',
-      nums: [5, 3], op: '*', options: [15, 18, 20], answer: 0 },
-    { scene: 'Api Unggun Perkemahan',
+      nums: [5, 3], op: '*', options: [15, 18, 20], answer: 0
+    },
+    {
+      scene: 'Api Unggun Perkemahan',
       title: 'Suhu gunung sangat dingin, kamu menyalakan api unggun.',
       story: 'Ada 4 tungku api di pos perkemahan. Setiap tungku butuh 5 batang kayu bakar agar menyala hangat. Berapa batang kayu yang diperlukan?',
-      nums: [4, 5], op: '*', options: [16, 20, 25], answer: 1 },
-    { scene: 'Boss: Naga Puncak Awan', boss: true,
+      nums: [4, 5], op: '*', options: [16, 20, 25], answer: 1
+    },
+    {
+      scene: 'Boss: Naga Puncak Awan', boss: true,
       title: 'Naga penjaga puncak menguji kekuatanmu sebelum menuju luar angkasa.',
       story: 'Naga memiliki 30 poin pelindung! Kamu menembakkan 5 bola cahaya, dan setiap bola mengurangi 5 poin pelindung. Berapa sisa pelindung Naga?',
-      parts: [30, '-', '(', 5, '*', 5, ')'], options: [5, 20, 25], answer: 0 }
+      parts: [30, '-', '(', 5, '*', 5, ')'], options: [5, 20, 25], answer: 0
+    }
   ];
   // Susunan persamaan: soal biasa dari nums + op, soal campur dari parts
   function partsOf(q) {
@@ -121,8 +131,10 @@ $(function () {
   var state = {};
 
   function resetState() {
-    state = { i: 0, lives: CFG.lives, correct: 0, results: [], locked: false, paused: false,
-              finished: false, noAfter: {}, score: 0, qStart: 0, seconds: 0, timerId: null, nextId: null };
+    state = {
+      i: 0, lives: CFG.lives, correct: 0, results: [], locked: false, paused: false,
+      finished: false, noAfter: {}, score: 0, qStart: 0, seconds: 0, timerId: null, nextId: null
+    };
   }
 
   /* ---------- Util ---------- */
@@ -243,11 +255,11 @@ $(function () {
     $('#levelLabel').text('Level ' + (state.i + 1));
 
     $('#qImg').off('error').on('error', function () { $(this).hide(); })
-              .css('opacity', 1).attr('src', imgSrc(state.i, 'before')).attr('alt', q.title).show();
+      .css('opacity', 1).attr('src', imgSrc(state.i, 'before')).attr('alt', q.title).show();
 
     $('.ans').each(function (k) {
       $(this).removeClass('dim picked right wrong locked').attr('aria-disabled', 'false')
-             .find('.val').text(q.options[k]);
+        .find('.val').text(q.options[k]);
     });
     renderProgress();
   }
@@ -319,8 +331,8 @@ $(function () {
     var colors = ['#ffd23d', '#ff6fb1', '#5fe3ff', '#b79bff', '#ff9a5a', '#ffffff'], html = '';
     for (var k = 0; k < 36; k++) {
       html += '<span style="--x:' + (Math.random() * 100).toFixed(1) + '%;--c:' + colors[k % colors.length] +
-              ';--d:' + (5 + Math.random() * 5).toFixed(1) + 's;--delay:-' + (Math.random() * 8).toFixed(1) +
-              's;--rot:' + Math.round(360 + Math.random() * 720) + 'deg"></span>';
+        ';--d:' + (5 + Math.random() * 5).toFixed(1) + 's;--delay:-' + (Math.random() * 8).toFixed(1) +
+        's;--rot:' + Math.round(360 + Math.random() * 720) + 'deg"></span>';
     }
     $('#confetti').html(html);
   }
@@ -367,9 +379,11 @@ $(function () {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       $sc.text(state.score.toLocaleString('id-ID'));
     } else {
-      $({ v: 0 }).animate({ v: state.score }, { duration: 1100, easing: 'swing',
+      $({ v: 0 }).animate({ v: state.score }, {
+        duration: 1100, easing: 'swing',
         step: function (v) { $sc.text(Math.round(v).toLocaleString('id-ID')); },
-        complete: function () { $sc.text(state.score.toLocaleString('id-ID')); } });
+        complete: function () { $sc.text(state.score.toLocaleString('id-ID')); }
+      });
     }
 
     if (passed) confetti(); else $('#confetti').empty();

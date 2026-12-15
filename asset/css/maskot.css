@@ -1,16 +1,32 @@
 /* ===== Khusus halaman Maskot ===== */
-.page-maskot .main { padding-top: 22px; }
+.page-maskot .main {
+  padding-top: 22px;
+}
 
 /* ----- Hero (versi ungu) ----- */
 .page-maskot .hero {
-  background: rgba(224, 217, 252, .9);
+  background: rgba(224, 217, 252, 0.9);
   padding: 34px 32px 36px;
 }
-.page-maskot .hero .circle::after { background: #dcd3fa; }
-.page-maskot .hero .pill { background: #8b6cf0; color: #fff; }
-.page-maskot .hero h1 { font-size: 30px; margin: 10px 0 10px; }
-.page-maskot .hero h1 em { color: #8b6cf0; }
-.page-maskot .hero p { font-size: 12px; max-width: 420px; margin-bottom: 0; }
+.page-maskot .hero .circle::after {
+  background: #dcd3fa;
+}
+.page-maskot .hero .pill {
+  background: #8b6cf0;
+  color: #fff;
+}
+.page-maskot .hero h1 {
+  font-size: 30px;
+  margin: 10px 0 10px;
+}
+.page-maskot .hero h1 em {
+  color: #8b6cf0;
+}
+.page-maskot .hero p {
+  font-size: 12px;
+  max-width: 420px;
+  margin-bottom: 0;
+}
 
 /* ----- Grid maskot ----- */
 .mascot-grid {
@@ -27,24 +43,45 @@
   border-radius: 16px;
   overflow: hidden;
   border: 2px solid transparent;
-  box-shadow: 0 6px 16px rgba(34, 52, 74, .08);
-  transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 6px 16px rgba(34, 52, 74, 0.08);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
-.mascot-card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(34, 52, 74, .12); }
+.mascot-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(34, 52, 74, 0.12);
+}
 
 .mascot-cover {
   position: relative;
-  aspect-ratio: 1 / .92;
+  aspect-ratio: 1 / 0.92;
   overflow: hidden;
 }
-.mascot-cover img { width: 100%; height: 100%; object-fit: cover; }
+.mascot-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
-.m-green  .mascot-cover { background: #cdf7d3; }
-.m-blue   .mascot-cover { background: #c9ecfd; }
-.m-peach  .mascot-cover { background: #fddccb; }
-.m-orange .mascot-cover { background: #fee5bd; }
-.m-lime   .mascot-cover { background: #dcecc0; }
-.m-purple .mascot-cover { background: #e0d9fc; }
+.m-green .mascot-cover {
+  background: #cdf7d3;
+}
+.m-blue .mascot-cover {
+  background: #c9ecfd;
+}
+.m-peach .mascot-cover {
+  background: #fddccb;
+}
+.m-orange .mascot-cover {
+  background: #fee5bd;
+}
+.m-lime .mascot-cover {
+  background: #dcecc0;
+}
+.m-purple .mascot-cover {
+  background: #e0d9fc;
+}
 
 .mascot-body {
   display: flex;
@@ -74,9 +111,15 @@
   margin-bottom: 10px;
   border-top: 1px solid var(--line);
 }
-.rarity-legend { color: #e0262b; }
-.rarity-rare   { color: #f59e0b; }
-.rarity-epic   { color: #b020e0; }
+.rarity-legend {
+  color: #e0262b;
+}
+.rarity-rare {
+  color: #f59e0b;
+}
+.rarity-epic {
+  color: #b020e0;
+}
 
 /* ----- Tombol ----- */
 .btn-mascot {
@@ -90,9 +133,14 @@
   background: var(--navy);
   color: #fff;
   box-shadow: 0 3px 0 #14212f;
-  transition: transform .15s, box-shadow .15s;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
 }
-.btn-use:hover { transform: translateY(2px); box-shadow: 0 1px 0 #14212f; }
+.btn-use:hover {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #14212f;
+}
 .btn-current {
   background: #e4ebe6;
   color: var(--muted);
@@ -107,10 +155,18 @@
 
 /* ----- Responsif ----- */
 @media (max-width: 960px) {
-  .mascot-grid { grid-template-columns: repeat(2, 1fr); }
+  .mascot-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 @media (max-width: 600px) {
-  .mascot-grid { grid-template-columns: 1fr; }
-  .page-maskot .hero { padding: 28px 22px 30px; }
-  .page-maskot .hero h1 { font-size: 24px; }
+  .mascot-grid {
+    grid-template-columns: 1fr;
+  }
+  .page-maskot .hero {
+    padding: 28px 22px 30px;
+  }
+  .page-maskot .hero h1 {
+    font-size: 24px;
+  }
 }

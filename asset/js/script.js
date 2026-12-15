@@ -33,7 +33,7 @@
 
   /* ---- Suara nyala / mati (tersimpan antar halaman) ---- */
   var muted = false;
-  try { muted = localStorage.getItem('mathventure-muted') === '1'; } catch (err) {}
+  try { muted = localStorage.getItem('mathventure-muted') === '1'; } catch (err) { }
 
   function renderSound() {
     soundBtns.forEach(function (btn) {
@@ -47,7 +47,7 @@
   soundBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
       muted = !muted;
-      try { localStorage.setItem('mathventure-muted', muted ? '1' : '0'); } catch (err) {}
+      try { localStorage.setItem('mathventure-muted', muted ? '1' : '0'); } catch (err) { }
       renderSound();
     });
   });
@@ -67,19 +67,19 @@
      Jika dikosongkan, gambar diambil dari <img src="..."> kartu/slot
      di HTML, lalu disimpan agar tampil di navbar halaman lain. */
   var MASCOTS = {
-    momo: { name: 'Momo si Naga',      img: '' },
-    bibo: { name: 'Bibo si Robot',     img: '' },
-    kiki: { name: 'Kiki si Kelinci',   img: '' },
-    pip:  { name: 'Pip si Kucing',     img: '' },
+    momo: { name: 'Momo si Naga', img: '' },
+    bibo: { name: 'Bibo si Robot', img: '' },
+    kiki: { name: 'Kiki si Kelinci', img: '' },
+    pip: { name: 'Pip si Kucing', img: '' },
     tobi: { name: 'Tobi si Kura-Kura', img: '' },
-    lala: { name: 'Lala si Penyihir',  img: '' }
+    lala: { name: 'Lala si Penyihir', img: '' }
   };
 
   function read(key) {
     try { return localStorage.getItem(key) || ''; } catch (err) { return ''; }
   }
   function write(key, val) {
-    try { localStorage.setItem(key, val); } catch (err) {}
+    try { localStorage.setItem(key, val); } catch (err) { }
   }
 
   function getSelected() {
@@ -208,13 +208,13 @@
   }
 
   function savePos() {
-    try { sessionStorage.setItem(POS_KEY, String(audio.currentTime || 0)); } catch (err) {}
+    try { sessionStorage.setItem(POS_KEY, String(audio.currentTime || 0)); } catch (err) { }
   }
 
   // Lanjutkan dari posisi terakhir agar terasa menyambung antar halaman
   audio.addEventListener('loadedmetadata', function () {
     var pos = 0;
-    try { pos = parseFloat(sessionStorage.getItem(POS_KEY)) || 0; } catch (err) {}
+    try { pos = parseFloat(sessionStorage.getItem(POS_KEY)) || 0; } catch (err) { }
     if (pos > 0 && pos < audio.duration) audio.currentTime = pos;
   });
 
@@ -281,9 +281,9 @@
   // Rapikan nama pemain
   function clean(v) {
     return v.replace(/[<>]/g, '')
-            .replace(/\s+/g, ' ')
-            .trim()
-            .slice(0, MAX_LEN);
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, MAX_LEN);
   }
 
   // Tampilkan pesan kesalahan

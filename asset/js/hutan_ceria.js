@@ -46,26 +46,36 @@ $(function () {
      answer = indeks jawaban benar (0 = A, 1 = B, 2 = C)
      {nama} otomatis diganti nama maskot/pemain */
   var QUESTIONS = [
-    { scene: 'Gerbang Semak Duri',
+    {
+      scene: 'Gerbang Semak Duri',
       title: 'Gerbang terkunci oleh dua akar ajaib.',
       story: 'Kumpulkan 4 buah beri merah dan 3 buah beri biru untuk membuka gerbang akar! Berapa total buah beri yang kamu kumpulkan?',
-      nums: [4, 3], op: '+', options: [6, 7, 8], answer: 1 },
-    { scene: 'Jembatan Kayu Rapuh',
+      nums: [4, 3], op: '+', options: [6, 7, 8], answer: 1
+    },
+    {
+      scene: 'Jembatan Kayu Rapuh',
       title: 'Jembatan kurang beberapa bilah papan.',
       story: 'Di ujung jembatan sudah ada 6 papan kayu. Kamu membawa 5 papan tambahan dari tasmu. Berapa jumlah semua papan kayu sekarang?',
-      nums: [6, 5], op: '+', options: [9, 10, 11], answer: 2 },
-    { scene: 'Jamur Bercahaya',
+      nums: [6, 5], op: '+', options: [9, 10, 11], answer: 2
+    },
+    {
+      scene: 'Jamur Bercahaya',
       title: 'Jalan menuju gua sangat gelap, butuh lentera jamur.',
       story: 'Kamu memetik 7 jamur kuning dan 9 jamur hijau untuk membuat obor. Berapa jumlah semua jamur di tasmu?',
-      nums: [7, 9], op: '+', options: [16, 17, 18], answer: 0 },
-    { scene: 'Ramuan Peri Hutan',
+      nums: [7, 9], op: '+', options: [16, 17, 18], answer: 0
+    },
+    {
+      scene: 'Ramuan Peri Hutan',
       title: 'Peri meminta bantuan meracik obat penyembuh.',
       story: 'Masukkan 6 tetes embun pagi, 5 tetes madu, dan 4 tetes air sungai ke kuali. Berapa total ramuan di dalamnya?',
-      nums: [6, 5, 4], op: '+', options: [14, 15, 16], answer: 1 },
-    { scene: 'Boss: Golem Kayu Raksasa', boss: true,
+      nums: [6, 5, 4], op: '+', options: [14, 15, 16], answer: 1
+    },
+    {
+      scene: 'Boss: Golem Kayu Raksasa', boss: true,
       title: 'Golem menjaga portal menuju dunia berikutnya.',
       story: 'Kumpulkan energi untuk menyerang Golem! Seranganmu butuh 7 energi daun, 8 energi batu, dan 5 energi cahaya. Berapa total energi seranganmu?',
-      nums: [7, 8, 5], op: '+', options: [18, 19, 20], answer: 2 }
+      nums: [7, 8, 5], op: '+', options: [18, 19, 20], answer: 2
+    }
   ];
   // Pengecekan otomatis: jawaban harus sama dengan hasil penjumlahan (cek di Console)
   $.each(QUESTIONS, function (k, q) {
@@ -79,8 +89,10 @@ $(function () {
   var state = {};
 
   function resetState() {
-    state = { i: 0, lives: CFG.lives, correct: 0, results: [], locked: false, paused: false,
-              finished: false, noAfter: {}, score: 0, qStart: 0, seconds: 0, timerId: null, nextId: null };
+    state = {
+      i: 0, lives: CFG.lives, correct: 0, results: [], locked: false, paused: false,
+      finished: false, noAfter: {}, score: 0, qStart: 0, seconds: 0, timerId: null, nextId: null
+    };
   }
 
   /* ---------- Util ---------- */
@@ -199,11 +211,11 @@ $(function () {
     $('#levelLabel').text('Level ' + (state.i + 1));
 
     $('#qImg').off('error').on('error', function () { $(this).hide(); })
-              .css('opacity', 1).attr('src', imgSrc(state.i, 'before')).attr('alt', q.title).show();
+      .css('opacity', 1).attr('src', imgSrc(state.i, 'before')).attr('alt', q.title).show();
 
     $('.ans').each(function (k) {
       $(this).removeClass('dim picked right wrong locked').attr('aria-disabled', 'false')
-             .find('.val').text(q.options[k]);
+        .find('.val').text(q.options[k]);
     });
     renderProgress();
   }
@@ -275,8 +287,8 @@ $(function () {
     var colors = ['#ffd23d', '#ff6fb1', '#5fe3ff', '#b79bff', '#ff9a5a', '#ffffff'], html = '';
     for (var k = 0; k < 36; k++) {
       html += '<span style="--x:' + (Math.random() * 100).toFixed(1) + '%;--c:' + colors[k % colors.length] +
-              ';--d:' + (5 + Math.random() * 5).toFixed(1) + 's;--delay:-' + (Math.random() * 8).toFixed(1) +
-              's;--rot:' + Math.round(360 + Math.random() * 720) + 'deg"></span>';
+        ';--d:' + (5 + Math.random() * 5).toFixed(1) + 's;--delay:-' + (Math.random() * 8).toFixed(1) +
+        's;--rot:' + Math.round(360 + Math.random() * 720) + 'deg"></span>';
     }
     $('#confetti').html(html);
   }
@@ -323,9 +335,11 @@ $(function () {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       $sc.text(state.score.toLocaleString('id-ID'));
     } else {
-      $({ v: 0 }).animate({ v: state.score }, { duration: 1100, easing: 'swing',
+      $({ v: 0 }).animate({ v: state.score }, {
+        duration: 1100, easing: 'swing',
         step: function (v) { $sc.text(Math.round(v).toLocaleString('id-ID')); },
-        complete: function () { $sc.text(state.score.toLocaleString('id-ID')); } });
+        complete: function () { $sc.text(state.score.toLocaleString('id-ID')); }
+      });
     }
 
     if (passed) confetti(); else $('#confetti').empty();

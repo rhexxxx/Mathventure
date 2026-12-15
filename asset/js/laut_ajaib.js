@@ -48,26 +48,36 @@ $(function () {
      answer : indeks jawaban benar (0 = A, 1 = B, 2 = C)
      {nama} otomatis diganti nama maskot/pemain */
   var QUESTIONS = [
-    { scene: 'Tabung Oksigen',
+    {
+      scene: 'Tabung Oksigen',
       title: 'Kamu butuh oksigen untuk mulai menyelam.',
       story: 'Tabung selammu berisi 25 gelembung udara. Untuk turun ke dasar, kamu memakai 8 gelembung. Berapa sisa gelembung udaramu?',
-      nums: [25, 8], op: '-', options: [15, 17, 19], answer: 1 },
-    { scene: 'Bayi Kura-Kura',
+      nums: [25, 8], op: '-', options: [15, 17, 19], answer: 1
+    },
+    {
+      scene: 'Bayi Kura-Kura',
       title: 'Bayi kura-kura terpisah dari kelompoknya.',
       story: 'Ada 30 bayi kura-kura yang menetas. Sebanyak 12 bayi sudah berenang ke laut lepas. Berapa bayi kura-kura yang masih di pantai?',
-      nums: [30, 12], op: '-', options: [16, 17, 18], answer: 2 },
-    { scene: 'Terowongan Ikan Badut',
+      nums: [30, 12], op: '-', options: [16, 17, 18], answer: 2
+    },
+    {
+      scene: 'Terowongan Ikan Badut',
       title: 'Jalan tertutup oleh kelompok ikan kecil.',
       story: 'Ada 42 ikan badut di depan terowongan. Jika 16 ikan berenang pergi, berapa ikan yang masih tersisa di sana?',
-      nums: [42, 16], op: '-', options: [26, 34, 36], answer: 0 },
-    { scene: 'Ubur-Ubur Listrik',
+      nums: [42, 16], op: '-', options: [26, 34, 36], answer: 0
+    },
+    {
+      scene: 'Ubur-Ubur Listrik',
       title: 'Menghindari sengatan dengan mematikan daya ubur-ubur.',
       story: 'Ubur-ubur ini punya 55 volt listrik. Serangan jaringmu mengurangi 19 volt, lalu berkurang lagi 10 volt. Berapa sisa listriknya?',
-      nums: [55, 19, 10], op: '-', options: [25, 26, 36], answer: 1 },
-    { scene: 'Boss: Kraken', boss: true,
+      nums: [55, 19, 10], op: '-', options: [25, 26, 36], answer: 1
+    },
+    {
+      scene: 'Boss: Kraken', boss: true,
       title: 'Kraken menjaga gerbang arus menuju daratan tinggi.',
       story: 'Kraken memiliki 80 poin tenaga! Kamu menembakkan 25 gelembung kejut, lalu 30 gelembung lagi. Berapa sisa tenaga Kraken?',
-      nums: [80, 25, 30], op: '-', options: [15, 20, 25], answer: 2 }
+      nums: [80, 25, 30], op: '-', options: [15, 20, 25], answer: 2
+    }
   ];
   // Hasil hitung sesuai operasi (dipakai untuk pengecekan kunci jawaban)
   function calc(q) {
@@ -95,8 +105,10 @@ $(function () {
   var state = {};
 
   function resetState() {
-    state = { i: 0, lives: CFG.lives, correct: 0, results: [], locked: false, paused: false,
-              finished: false, noAfter: {}, score: 0, qStart: 0, seconds: 0, timerId: null, nextId: null };
+    state = {
+      i: 0, lives: CFG.lives, correct: 0, results: [], locked: false, paused: false,
+      finished: false, noAfter: {}, score: 0, qStart: 0, seconds: 0, timerId: null, nextId: null
+    };
   }
 
   /* ---------- Util ---------- */
@@ -215,11 +227,11 @@ $(function () {
     $('#levelLabel').text('Level ' + (state.i + 1));
 
     $('#qImg').off('error').on('error', function () { $(this).hide(); })
-              .css('opacity', 1).attr('src', imgSrc(state.i, 'before')).attr('alt', q.title).show();
+      .css('opacity', 1).attr('src', imgSrc(state.i, 'before')).attr('alt', q.title).show();
 
     $('.ans').each(function (k) {
       $(this).removeClass('dim picked right wrong locked').attr('aria-disabled', 'false')
-             .find('.val').text(q.options[k]);
+        .find('.val').text(q.options[k]);
     });
     renderProgress();
   }
@@ -291,8 +303,8 @@ $(function () {
     var colors = ['#ffd23d', '#ff6fb1', '#5fe3ff', '#b79bff', '#ff9a5a', '#ffffff'], html = '';
     for (var k = 0; k < 36; k++) {
       html += '<span style="--x:' + (Math.random() * 100).toFixed(1) + '%;--c:' + colors[k % colors.length] +
-              ';--d:' + (5 + Math.random() * 5).toFixed(1) + 's;--delay:-' + (Math.random() * 8).toFixed(1) +
-              's;--rot:' + Math.round(360 + Math.random() * 720) + 'deg"></span>';
+        ';--d:' + (5 + Math.random() * 5).toFixed(1) + 's;--delay:-' + (Math.random() * 8).toFixed(1) +
+        's;--rot:' + Math.round(360 + Math.random() * 720) + 'deg"></span>';
     }
     $('#confetti').html(html);
   }
@@ -339,9 +351,11 @@ $(function () {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       $sc.text(state.score.toLocaleString('id-ID'));
     } else {
-      $({ v: 0 }).animate({ v: state.score }, { duration: 1100, easing: 'swing',
+      $({ v: 0 }).animate({ v: state.score }, {
+        duration: 1100, easing: 'swing',
         step: function (v) { $sc.text(Math.round(v).toLocaleString('id-ID')); },
-        complete: function () { $sc.text(state.score.toLocaleString('id-ID')); } });
+        complete: function () { $sc.text(state.score.toLocaleString('id-ID')); }
+      });
     }
 
     if (passed) confetti(); else $('#confetti').empty();
