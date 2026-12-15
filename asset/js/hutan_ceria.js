@@ -10,6 +10,10 @@ $(function () {
   var WORLD_KEY = BODY.getAttribute('data-world') || pageName || 'hutan_ceria';
   function titleCase(k) { return k.replace(/_/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }
 
+  // Tema warna otomatis mengikuti dunia (bisa ditimpa dengan data-theme di <body>)
+  var THEME_BY_WORLD = { hutan_ceria: 'hutan', laut_ajaib: 'laut', gunung_hebat: 'gunung', luar_angkasa: 'angkasa' };
+  if (!BODY.getAttribute('data-theme')) BODY.setAttribute('data-theme', THEME_BY_WORLD[WORLD_KEY] || 'hutan');
+
   /* ---------- Pengaturan ---------- */
   var CFG = {
     // Kunci dunia diambil dari nama halaman: kuis_laut_ajaib.html -> "laut_ajaib".
@@ -32,7 +36,10 @@ $(function () {
     speedFullSec: 4,                     // dijawab <= 4 detik = bonus penuh
     speedZeroSec: 24,                    // dijawab >= 24 detik = tanpa bonus
     pointsPerLife: 150,                  // bonus tiap nyawa tersisa saat semua soal selesai
-    afterOnWrong: false                  // true: gambar "after" tampil juga saat jawaban salah
+    afterOnWrong: false,                 // true: gambar "after" tampil juga saat jawaban salah
+    soundBase: BODY.getAttribute('data-sounds') || './asset/music/sound/',   // folder efek suara
+    sfxVolume: 0.8,
+    muteKey: 'mathventure-muted'         // sama dengan tombol suara di halaman lain ('1' = senyap)
   };
 
   /* ---------- Bank soal (isi sendiri) ----------
@@ -105,7 +112,38 @@ $(function () {
       $img.attr('src', imgSrc(i, 'after')).css('opacity', 1);
     }, 220);
   }
-  function sfx(name) { /* hook efek suara, mis. new Audio('./asset/sfx/' + name + '.mp3').play() */ }
+  /* ---------- Efek suara ---------- */
+  var SFX_FILES = { benar: 'true.mp3', salah: 'fail.mp3', menang: 'win.mp3', kalah: 'lose.mp3' };
+  var sfxCache = {};
+  function sfxMuted() {
+    try { return localStorage.getItem(CFG.muteKey) === '1'; } catch (e) { return false; }
+  }
+  function sfxGet(name) {
+    if (!sfxCache[name] && SFX_FILES[name]) {
+      var a = new Audio(encodeURI(CFG.soundBase + SFX_FILES[name]));
+      a.preload = 'auto'; a.volume = CFG.sfxVolume;
+      sfxCache[name] = a;
+    }
+    return sfxCache[name];
+  }
+  function preloadSfx() { $.each(SFX_FILES, function (name) { sfxGet(name); }); }
+  function stopSfx(except) {
+    $.each(sfxCache, function (name, a) {
+      if (name === except) return;
+      a.pause();
+      try { a.currentTime = 0; } catch (e) { /* abaikan */ }
+    });
+  }
+  // name: 'benar' | 'salah' | 'menang' | 'kalah' (satu efek pada satu waktu)
+  function sfx(name) {
+    if (sfxMuted()) return;
+    var a = sfxGet(name);
+    if (!a) return;
+    stopSfx(name);
+    try { a.currentTime = 0; } catch (e) { /* abaikan */ }
+    var p = a.play();
+    if (p && p.catch) p.catch(function () { /* diblokir browser atau file tidak ada: lewati */ });
+  }
 
   /* ---------- Timer ---------- */
   function startTimer() {
@@ -291,6 +329,7 @@ $(function () {
     }
 
     if (passed) confetti(); else $('#confetti').empty();
+    sfx(passed ? 'menang' : 'kalah');
     $('body').addClass('is-finished');
     $('#result').prop('hidden', false);
     $('#btnRetry').trigger('focus');
@@ -299,6 +338,8 @@ $(function () {
   /* ---------- Mulai / ulang ---------- */
   function start() {
     resetState();
+    stopSfx();
+    preloadSfx();
     $('#result').prop('hidden', true);
     $('#confetti').empty();
     $('body').removeClass('is-finished');
@@ -313,7 +354,7 @@ $(function () {
   /* ---------- Jeda (konfirmasi keluar / tab disembunyikan) ---------- */
   function pause() {
     if (state.finished || state.paused) return;
-    state.paused = true; stopTimer(); clearTimeout(state.nextId);
+    state.paused = true; stopTimer(); clearTimeout(state.nextId); stopSfx();
   }
   function resume() {
     if (state.finished || !state.paused) return;
