@@ -362,10 +362,9 @@
   var STORAGE_KEY = 'mathventure-progress';
   var DEFAULT_TOTAL = 5;
 
-  // Dunia yang kuisnya SUDAH jadi: kartunya selalu mengikuti progres nyata
-  // (sebelum dimainkan tampil "Belum dimulai"). Kartu dunia lain tetap memakai
-  // angka bawaan HTML sampai ada data kuisnya. Tambahkan kunci baru di sini.
-  var AKTIF = ['hutan_ceria'];
+  // Semua kartu "persiapan_*.html" selalu mengikuti progres nyata. Dunia yang
+  // belum pernah dimainkan tampil "Belum dimulai" 0%, jadi angka contoh di HTML
+  // tidak pernah terlihat.
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -406,8 +405,7 @@
     Array.prototype.forEach.call(cards, function (card) {
       var key = worldKeyOf(card);
       if (!key) return;
-      var data = all[key];
-      if (!data && AKTIF.indexOf(key) === -1) return;          // belum ada kuisnya: biarkan
+      var data = all[key];                                     // kosong = belum pernah dimainkan
 
       var total = data && data.total > 0 ? Math.floor(data.total) : DEFAULT_TOTAL;
       var run = data && typeof data.run === 'number' ? Math.floor(data.run) : 0;
