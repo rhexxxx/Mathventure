@@ -3,6 +3,117 @@
   display: none !important;
 }
 
+/* ----- Tema warna: bawaan = Hutan Ceria. Dunia lain  menimpa variabel ini ----- */
+body.game-page {
+  --gm-soft: #e6f6ee; /* kotak angka, kartu maskot */
+  --gm-image-bg: #cdf7d3; /* latar gambar soal saat belum termuat */
+  --gm-card: #fffdf6; /* kartu soal & dialog */
+  --gm-correct: #a6ff4d; /* panel jawaban benar */
+  --gm-wrong: #ff9aa5; /* panel jawaban salah */
+  --gm-a: #7c5cd6;
+  --gm-a-d: #5a3fb0;
+  --gm-b: #1fa3bd;
+  --gm-b-d: #14788d;
+  --gm-c: #ef5d73;
+  --gm-c-d: #c23c52;
+  --gm-countdown: rgba(18, 82, 52, 0.62);
+  --gm-finish: radial-gradient(
+    circle at 50% 12%,
+    #86e4ab 0%,
+    #34c47c 36%,
+    #1f9f64 100%
+  );
+}
+
+/* Laut Ajaib */
+body.game-page[data-theme="laut"] {
+  --green: #1f9fd6;
+  --green-dark: #1479ad;
+  --mint: #d6f0fb; /* menimpa variabel style.css */
+  --gm-soft: #e6f6ee;
+  --gm-image-bg: #c9ecfd;
+  --gm-card: #f8fcff;
+  --gm-correct: #a6ff4d;
+  --gm-wrong: #ff9a8f;
+  --gm-a: #7c5cd6;
+  --gm-a-d: #5a3fb0;
+  --gm-b: #1fa3bd;
+  --gm-b-d: #14788d;
+  --gm-c: #ef5d73;
+  --gm-c-d: #c23c52;
+  --gm-countdown: rgba(16, 64, 105, 0.62);
+  --gm-finish: radial-gradient(
+    circle at 50% 12%,
+    #9be8f7 0%,
+    #3fb0e4 38%,
+    #1a6db4 100%
+  );
+}
+body.game-page[data-theme="laut"] .companion-avatar {
+  background: #d6f0fb;
+}
+
+/* Gunung Hebat: jingga senja, ungu pegunungan, dan hijau pinus */
+body.game-page[data-theme="gunung"] {
+  --green: #ec8a3a;
+  --green-dark: #c06a22;
+  --mint: #ffe9cf; /* menimpa variabel style.css */
+  --gm-soft: #e6f6ee;
+  --gm-image-bg: #fee5bd;
+  --gm-card: #fffaf2;
+  --gm-correct: #a6ff4d;
+  --gm-wrong: #ff9a8a;
+  --gm-a: #7c5cd6;
+  --gm-a-d: #5a3fb0;
+  --gm-b: #1fa3bd;
+  --gm-b-d: #14788d;
+  --gm-c: #ef5d73;
+  --gm-c-d: #c23c52;
+  --gm-countdown: rgba(77, 60, 44, 0.62);
+  --gm-finish: radial-gradient(
+    circle at 50% 12%,
+    #ffd9a6 0%,
+    #f4985a 40%,
+    #c06a22 100%
+  );
+}
+body.game-page[data-theme="gunung"] .companion-avatar {
+  background: #fee5bd;
+}
+
+/* Luar Angkasa */
+body.game-page[data-theme="angkasa"] {
+  --green: #7c5cd6;
+  --green-dark: #5a3fb0;
+  --mint: #ffe9cf; /* menimpa variabel style.css */
+  --gm-soft: #e6f6ee;
+  --gm-image-bg: #e2daff;
+  --gm-card: #fffaf2;
+  --gm-correct: #a6ff4d;
+  --gm-wrong: #ff9a8a;
+  --gm-a: #7c5cd6;
+  --gm-a-d: #5a3fb0;
+  --gm-b: #1fa3bd;
+  --gm-b-d: #14788d;
+  --gm-c: #ef5d73;
+  --gm-c-d: #c23c52;
+  --gm-countdown: rgba(30, 20, 70, 0.68);
+  --gm-finish: radial-gradient(
+    circle at 50% 12%,
+    #e2daff 0%,
+    #7c5cd6 40%,
+    #5a3fb0 100%
+  );
+}
+body.game-page[data-theme="angkasa"] .companion-avatar {
+  background: #e2daff;
+}
+/* ===== Warna Meta Row: Luar Angkasa ===== */
+body.game-page[data-theme="angkasa"] .meta-row .world-label,
+body.game-page[data-theme="angkasa"] .meta-row .level-label {
+  color: #ffffff;
+}
+
 .video-bg {
   position: fixed;
   inset: 0;
@@ -33,7 +144,7 @@
   padding: 8px 18px;
   border-radius: 10px;
   background: #fff;
-  color: var(--navy, #22344a);
+  color: black;
   font-weight: 800;
   font-size: 13px;
   border: 1px solid var(--line, rgba(34, 52, 74, 0.12));
@@ -51,10 +162,60 @@
   font-family: var(--font-head, "Baloo 2", sans-serif);
   font-weight: 800;
   font-size: 20px;
-  color: var(--navy, #22344a);
+  color: black;
   font-variant-numeric: tabular-nums;
   min-width: 64px;
   text-align: right;
+}
+
+/* ===== Hitung mundur 3-2-1 ===== */
+.countdown {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--gm-countdown, rgba(18, 82, 52, 0.62));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  text-align: center;
+}
+.cd-num {
+  font-family: var(--font-head, "Baloo 2", sans-serif);
+  font-weight: 800;
+  font-size: clamp(120px, 28vw, 220px);
+  line-height: 1;
+  color: #fff;
+  text-shadow:
+    0 8px 0 rgba(0, 0, 0, 0.18),
+    0 0 40px rgba(255, 255, 255, 0.35);
+}
+.cd-num.go {
+  font-size: clamp(64px, 15vw, 120px);
+  color: #ffe27a;
+}
+.cd-num.tick {
+  animation: cdPop 0.9s ease-out;
+}
+.cd-label {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+  min-height: 20px;
+}
+@keyframes cdPop {
+  0% { transform: scale(0.4); opacity: 0; }
+  25% { transform: scale(1.15); opacity: 1; }
+  70% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.92); opacity: 0.4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cd-num.tick { animation: none; }
 }
 
 /* ----- Area permainan ----- */
@@ -79,10 +240,10 @@
   transition: background 0.3s;
 }
 .seg.current {
-  background: var(--orange, #ff9f43);
+  background: var(--green, #2bb673);
 }
 .seg.ok {
-  background: var(--orange, #ff9f43);
+  background: var(--green, #2bb673);
 }
 .seg.miss {
   background: #ef5d73;
@@ -131,13 +292,13 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   min-height: 350px;
   overflow: hidden;
-  background: #fffdf6;
+  background: var(--gm-card);
   border-radius: 18px;
   box-shadow: 0 10px 24px rgba(34, 52, 74, 0.16);
 }
 .q-image {
   position: relative;
-  background: #cdf7d3;
+  background: var(--gm-image-bg);
   min-height: 160px;
 }
 .q-scene {
@@ -159,6 +320,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: opacity 0.22s;
 }
 
 .q-panel {
@@ -173,7 +335,7 @@
   align-self: center;
   display: inline-block;
   margin-bottom: 10px;
-  background: var(--orange, #ff9f43);
+  background: var(--green, #2bb673);
   color: #fff;
   font-size: 14px;
   font-weight: 800;
@@ -211,7 +373,7 @@
   min-width: 36px;
   height: 34px;
   padding: 0 8px;
-  background: #e6f6ee;
+  background: var(--gm-soft);
   color: var(--navy, #22344a);
   font-family: var(--font-head, "Baloo 2", sans-serif);
   font-weight: 800;
@@ -223,11 +385,19 @@
   color: #e59a1f;
 }
 .eq-blank.filled {
-  background: var(--orange, #ff9f43);
+  background: var(--green, #2bb673);
   color: #fff;
 }
 .eq-op {
   font-weight: 800;
+  color: var(--muted, #6b7785);
+}
+.eq-paren {
+  margin: 0 -5px;
+  font-family: var(--font-head, "Baloo 2", sans-serif);
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1;
   color: var(--muted, #6b7785);
 }
 
@@ -265,10 +435,10 @@
   color: rgba(34, 52, 74, 0.55);
 }
 .q-card.is-correct .q-panel {
-  background: #a6ff4d;
+  background: var(--gm-correct);
 }
 .q-card.is-wrong .q-panel {
-  background: #ff9aa5;
+  background: var(--gm-wrong);
 }
 .q-card.is-wrong .q-panel {
   animation: shake 0.4s;
@@ -308,16 +478,16 @@
   font-size: 11px;
 }
 .ans-a {
-  background: #7c5cd6;
-  box-shadow: 0 5px 0 #5a3fb0;
+  background: var(--gm-a);
+  box-shadow: 0 5px 0 var(--gm-a-d);
 }
 .ans-b {
-  background: #1fa3bd;
-  box-shadow: 0 5px 0 #14788d;
+  background: var(--gm-b);
+  box-shadow: 0 5px 0 var(--gm-b-d);
 }
 .ans-c {
-  background: #ef5d73;
-  box-shadow: 0 5px 0 #c23c52;
+  background: var(--gm-c);
+  box-shadow: 0 5px 0 var(--gm-c-d);
 }
 .ans:not(.locked):hover {
   transform: translateY(-2px);
@@ -341,7 +511,7 @@
   animation: shake 0.4s;
 }
 .ans.right {
-  outline: 4px solid #a6ff4d;
+  outline: 4px solid var(--gm-correct);
   outline-offset: 2px;
   filter: none;
   opacity: 1;
@@ -365,7 +535,7 @@
   max-width: 380px;
   padding: 28px 26px;
   text-align: center;
-  background: #fffdf6;
+  background: var(--gm-card);
   border-radius: 20px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
   animation: fadeUp 0.35s;
@@ -439,13 +609,13 @@
   text-align: center;
 }
 .btn-primary {
-  background: var(--orange, #ff9f43);
+  background: var(--green, #2bb673);
   color: #fff;
-  box-shadow: 0 4px 0 var(--dark-orange, #d2802a);
+  box-shadow: 0 4px 0 var(--green-dark, #1f9d60);
 }
 .btn-primary:hover {
   transform: translateY(2px);
-  box-shadow: 0 2px 0 var(--dark-orange, #d2802a);
+  box-shadow: 0 2px 0 var(--green-dark, #1f9d60);
 }
 .btn-ghost {
   background: #eef0ee;
@@ -527,6 +697,23 @@
     display: none;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .ans,
+  .q-feedback,
+  .dialog,
+  .star,
+  .heart,
+  .ans.wrong {
+    animation: none !important;
+    transition: none !important;
+  }
+  .video-bg {
+    display: none;
+  }
+  body.game-page {
+    background: var(--gm-poster) center / cover fixed;
+  }
+}
 
 /* ===== Halaman hasil akhir (layar penuh) ===== */
 body.is-finished {
@@ -540,12 +727,7 @@ body.is-finished {
   place-items: center;
   padding: 20px;
   overflow: hidden;
-  background: radial-gradient(
-    circle at 50% 12%,
-    #ffe5be 0%,
-    #ff9f43 36%,
-    #d2802a 100%
-  );
+  background: var(--gm-finish);
 }
 .finish-ring {
   position: absolute;
@@ -604,9 +786,9 @@ body.is-finished {
   max-width: 400px;
   padding: 26px 22px 22px;
   text-align: center;
-  background: #fffdf6;
+  background: var(--gm-card);
   border-radius: 22px;
-  box-shadow: 0 18px 44px rgba(0, 70, 35, 0.3);
+  box-shadow: 0 18px 44px rgba(0, 40, 70, 0.3);
   animation: fadeUp 0.5s;
 }
 .finish-eyebrow {
@@ -615,7 +797,7 @@ body.is-finished {
   font-weight: 800;
   letter-spacing: 1.6px;
   text-transform: uppercase;
-  color: var(--orange, #ff9f43);
+  color: var(--green, #2bb673);
 }
 .finish-card h2 {
   margin-top: 6px;
@@ -640,11 +822,14 @@ body.is-finished {
 .finish-companion {
   margin-bottom: 12px;
   padding: 10px 12px;
-  background: #e6f6ee;
+  background: var(--gm-soft);
   border-radius: 12px;
   text-align: left;
 }
+/* style.css menyembunyikan .companion di layar <= 600px (profil pindah ke menu hamburger).
+   Di halaman hasil, kartu maskot harus tetap tampil di semua ukuran layar. */
 .finish-companion .companion {
+  display: flex;
   position: static;
   transform: none;
 }

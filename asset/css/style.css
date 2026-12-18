@@ -376,8 +376,8 @@ button:focus-visible {
 }
 
 .slot {
-  width: 50px;
-  height: 50px;
+  width: 80px;
+  height: 80px;
   border-radius: 10px;
   background: #eef0ee;
   border: 2px solid transparent;
@@ -691,6 +691,45 @@ button:focus-visible {
   display: none;
 }
 
+/* ===== Mascot Responsive Scroll ===== */
+
+@media (max-width: 700px) {
+  .mascot-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mascot-slots {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    padding: 5px 2px 12px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+  }
+
+  .mascot-slots .slot {
+    flex: 0 0 calc((100% - 24px) / 3);
+    height: 100%;
+    scroll-snap-align: start;
+  }
+}
+
+/* ===== Sembunyikan Scrollbar ===== */
+
+.mascot-slots::-webkit-scrollbar {
+  height: 3.7px;
+}
+
+.mascot-slots::-webkit-scrollbar-thumb {
+  background: #aaa;
+  border-radius: 10px;
+}
 @media (max-width: 600px) {
   .sound-btn {
     display: none;

@@ -39,7 +39,10 @@ $(function () {
     afterOnWrong: false,                 // true: gambar "after" tampil juga saat jawaban salah
     soundBase: BODY.getAttribute('data-sounds') || './asset/music/sound/',   // folder efek suara
     sfxVolume: 0.8,
-    muteKey: 'mathventure-muted'         // sama dengan tombol suara di halaman lain ('1' = senyap)
+    muteKey: 'mathventure-muted',        // sama dengan tombol suara di halaman lain ('1' = senyap)
+    countdownFrom: 3,                    // hitung mundur sebelum kuis dimulai (0 = tanpa hitung mundur)
+    countdownStepMs: 1000,               // jeda tiap angka
+    countdownGoMs: 700                   // lama tulisan "Mulai!"
   };
 
   /* ---------- Bank soal (isi sendiri) ----------
@@ -49,36 +52,26 @@ $(function () {
      answer     : indeks jawaban benar (0 = A, 1 = B, 2 = C)
      {nama} otomatis diganti nama maskot/pemain */
   var QUESTIONS = [
-    {
-      scene: 'Kaki Gunung Berbatu',
+    { scene: 'Kaki Gunung Berbatu',
       title: 'Kamu menyusun batu pijakan untuk mulai mendaki.',
       story: 'Ada 3 tumpukan batu di jalur pendakian. Setiap tumpukan berisi 2 batu besar. Berapa jumlah semua batu itu?',
-      nums: [3, 2], op: '*', options: [5, 6, 8], answer: 1
-    },
-    {
-      scene: 'Kambing Gunung Lapar',
+      nums: [3, 2], op: '*', options: [5, 6, 8], answer: 1 },
+    { scene: 'Kambing Gunung Lapar',
       title: 'Kambing gunung menghalangi jalan setapak yang sempit.',
       story: 'Kamu bertemu 4 ekor kambing gunung. Setiap kambing minta diberi 3 ikat rumput segar. Berapa ikat rumput yang kamu butuhkan?',
-      nums: [4, 3], op: '*', options: [7, 10, 12], answer: 2
-    },
-    {
-      scene: 'Elang Pembawa Kunci',
+      nums: [4, 3], op: '*', options: [7, 10, 12], answer: 2 },
+    { scene: 'Elang Pembawa Kunci',
       title: 'Sarang elang berada di tebing tinggi.',
       story: 'Ada 5 sarang elang di puncak tebing. Di setiap sarang terdapat 3 butir telur emas. Berapa total telur emas semuanya?',
-      nums: [5, 3], op: '*', options: [15, 18, 20], answer: 0
-    },
-    {
-      scene: 'Api Unggun Perkemahan',
+      nums: [5, 3], op: '*', options: [15, 18, 20], answer: 0 },
+    { scene: 'Api Unggun Perkemahan',
       title: 'Suhu gunung sangat dingin, kamu menyalakan api unggun.',
       story: 'Ada 4 tungku api di pos perkemahan. Setiap tungku butuh 5 batang kayu bakar agar menyala hangat. Berapa batang kayu yang diperlukan?',
-      nums: [4, 5], op: '*', options: [16, 20, 25], answer: 1
-    },
-    {
-      scene: 'Boss: Naga Puncak Awan', boss: true,
+      nums: [4, 5], op: '*', options: [16, 20, 25], answer: 1 },
+    { scene: 'Boss: Naga Puncak Awan', boss: true,
       title: 'Naga penjaga puncak menguji kekuatanmu sebelum menuju luar angkasa.',
       story: 'Naga memiliki 30 poin pelindung! Kamu menembakkan 5 bola cahaya, dan setiap bola mengurangi 5 poin pelindung. Berapa sisa pelindung Naga?',
-      parts: [30, '-', '(', 5, '*', 5, ')'], options: [5, 20, 25], answer: 0
-    }
+      parts: [30, '-', '(', 5, '*', 5, ')'], options: [5, 20, 25], answer: 0 }
   ];
   // Susunan persamaan: soal biasa dari nums + op, soal campur dari parts
   function partsOf(q) {
@@ -131,10 +124,8 @@ $(function () {
   var state = {};
 
   function resetState() {
-    state = {
-      i: 0, lives: CFG.lives, correct: 0, results: [], locked: false, paused: false,
-      finished: false, noAfter: {}, score: 0, qStart: 0, seconds: 0, timerId: null, nextId: null
-    };
+    state = { i: 0, lives: CFG.lives, correct: 0, results: [], locked: false, paused: false,
+              finished: false, counting: false, cdN: 0, cdId: null, noAfter: {}, score: 0, qStart: 0, seconds: 0, timerId: null, nextId: null };
   }
 
   /* ---------- Util ---------- */
@@ -167,7 +158,7 @@ $(function () {
     }, 220);
   }
   /* ---------- Efek suara ---------- */
-  var SFX_FILES = { benar: 'true.mp3', salah: 'fail.mp3', menang: 'win.mp3', kalah: 'lose.mp3' };
+  var SFX_FILES = { benar: 'true.mp3', salah: 'fail.mp3', menang: 'win.mp3', kalah: 'lose.mp3', hitung: 'count.mp3', mulai: 'go.mp3' };
   var sfxCache = {};
   function sfxMuted() {
     try { return localStorage.getItem(CFG.muteKey) === '1'; } catch (e) { return false; }
@@ -188,7 +179,7 @@ $(function () {
       try { a.currentTime = 0; } catch (e) { /* abaikan */ }
     });
   }
-  // name: 'benar' | 'salah' | 'menang' | 'kalah' (satu efek pada satu waktu)
+  // name: 'benar' | 'salah' | 'menang' | 'kalah' | 'hitung' | 'mulai' (satu efek pada satu waktu)
   function sfx(name) {
     if (sfxMuted()) return;
     var a = sfxGet(name);
@@ -197,6 +188,39 @@ $(function () {
     try { a.currentTime = 0; } catch (e) { /* abaikan */ }
     var p = a.play();
     if (p && p.catch) p.catch(function () { /* diblokir browser atau file tidak ada: lewati */ });
+  }
+
+  /* ---------- Hitung mundur 3-2-1 ---------- */
+  function showCount(text, isGo) {
+    var $n = $('#cdNum').text(text).toggleClass('go', !!isGo);
+    $n.removeClass('tick');
+    void $n[0].offsetWidth;                         // paksa animasi berulang tiap angka
+    $n.addClass('tick');
+    $('#cdLabel').text(isGo ? '' : 'Bersiaplah!');
+  }
+  function countdownTick() {
+    if (state.cdN > 0) {
+      showCount(state.cdN, false);
+      sfx('hitung');
+      state.cdN--;
+      state.cdId = setTimeout(countdownTick, CFG.countdownStepMs);
+    } else {
+      showCount('Mulai!', true);
+      sfx('mulai');
+      state.cdId = setTimeout(endCountdown, CFG.countdownGoMs);
+    }
+  }
+  function endCountdown() {
+    state.counting = false;
+    $('#countdown').prop('hidden', true);
+    startTimer();                                   // waktu bermain baru berjalan setelah hitung mundur
+  }
+  function beginCountdown() {
+    if (!CFG.countdownFrom) { startTimer(); return; }
+    state.counting = true;
+    state.cdN = CFG.countdownFrom;
+    $('#countdown').prop('hidden', false);
+    countdownTick();
   }
 
   /* ---------- Timer ---------- */
@@ -255,18 +279,18 @@ $(function () {
     $('#levelLabel').text('Level ' + (state.i + 1));
 
     $('#qImg').off('error').on('error', function () { $(this).hide(); })
-      .css('opacity', 1).attr('src', imgSrc(state.i, 'before')).attr('alt', q.title).show();
+              .css('opacity', 1).attr('src', imgSrc(state.i, 'before')).attr('alt', q.title).show();
 
     $('.ans').each(function (k) {
       $(this).removeClass('dim picked right wrong locked').attr('aria-disabled', 'false')
-        .find('.val').text(q.options[k]);
+             .find('.val').text(q.options[k]);
     });
     renderProgress();
   }
 
   /* ---------- Menjawab ---------- */
   function answer(idx) {
-    if (state.locked || state.paused || state.finished) return;
+    if (state.locked || state.paused || state.finished || state.counting) return;
     state.locked = true;
 
     var q = QUESTIONS[state.i], ok = (idx === q.answer), correctVal = q.options[q.answer];
@@ -331,8 +355,8 @@ $(function () {
     var colors = ['#ffd23d', '#ff6fb1', '#5fe3ff', '#b79bff', '#ff9a5a', '#ffffff'], html = '';
     for (var k = 0; k < 36; k++) {
       html += '<span style="--x:' + (Math.random() * 100).toFixed(1) + '%;--c:' + colors[k % colors.length] +
-        ';--d:' + (5 + Math.random() * 5).toFixed(1) + 's;--delay:-' + (Math.random() * 8).toFixed(1) +
-        's;--rot:' + Math.round(360 + Math.random() * 720) + 'deg"></span>';
+              ';--d:' + (5 + Math.random() * 5).toFixed(1) + 's;--delay:-' + (Math.random() * 8).toFixed(1) +
+              's;--rot:' + Math.round(360 + Math.random() * 720) + 'deg"></span>';
     }
     $('#confetti').html(html);
   }
@@ -379,11 +403,9 @@ $(function () {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       $sc.text(state.score.toLocaleString('id-ID'));
     } else {
-      $({ v: 0 }).animate({ v: state.score }, {
-        duration: 1100, easing: 'swing',
+      $({ v: 0 }).animate({ v: state.score }, { duration: 1100, easing: 'swing',
         step: function (v) { $sc.text(Math.round(v).toLocaleString('id-ID')); },
-        complete: function () { $sc.text(state.score.toLocaleString('id-ID')); }
-      });
+        complete: function () { $sc.text(state.score.toLocaleString('id-ID')); } });
     }
 
     if (passed) confetti(); else $('#confetti').empty();
@@ -395,6 +417,7 @@ $(function () {
 
   /* ---------- Mulai / ulang ---------- */
   function start() {
+    if (state.cdId) clearTimeout(state.cdId);
     resetState();
     stopSfx();
     preloadSfx();
@@ -406,17 +429,20 @@ $(function () {
     renderHearts(-1);
     preloadImages();
     renderQuestion();
-    startTimer();
+    $('#countdown').prop('hidden', true);
+    beginCountdown();
   }
 
   /* ---------- Jeda (konfirmasi keluar / tab disembunyikan) ---------- */
   function pause() {
     if (state.finished || state.paused) return;
-    state.paused = true; stopTimer(); clearTimeout(state.nextId); stopSfx();
+    state.paused = true; stopTimer(); clearTimeout(state.nextId); clearTimeout(state.cdId); stopSfx();
   }
   function resume() {
     if (state.finished || !state.paused) return;
-    state.paused = false; startTimer();
+    state.paused = false;
+    if (state.counting) { countdownTick(); return; }   // lanjutkan hitung mundur
+    startTimer();
     if (state.locked) state.nextId = setTimeout(next, 900);
   }
 

@@ -4,6 +4,9 @@
 $(function () {
   'use strict';
 
+  // Data soal per dunia (opsional): window.MV_WORLD = { topic, questions } dari file soal_*.js
+  var WORLD = window.MV_WORLD || {};
+
   /* ---------- Identitas dunia (dibaca dari halaman) ---------- */
   var BODY = document.body;
   var pageName = (location.pathname.split('/').pop() || '').replace(/\.html?$/i, '').replace(/^(kuis|game)_/, '');
@@ -20,7 +23,7 @@ $(function () {
     // Bisa ditimpa lewat atribut di <body>: data-world, data-world-name, data-topic, data-images
     worldKey: WORLD_KEY,
     worldName: BODY.getAttribute('data-world-name') || titleCase(WORLD_KEY),
-    topic: BODY.getAttribute('data-topic') || 'Penjumlahan',
+    topic: BODY.getAttribute('data-topic') || WORLD.topic || 'Penjumlahan',
     defaultName: 'Boro',          // dipakai jika nama maskot belum terbaca
     lives: 3,
     feedbackMs: 2200,             // lama tampilan "benar/salah" sebelum lanjut otomatis
@@ -39,48 +42,56 @@ $(function () {
     afterOnWrong: false,                 // true: gambar "after" tampil juga saat jawaban salah
     soundBase: BODY.getAttribute('data-sounds') || './asset/music/sound/',   // folder efek suara
     sfxVolume: 0.8,
-    muteKey: 'mathventure-muted'         // sama dengan tombol suara di halaman lain ('1' = senyap)
+    muteKey: 'mathventure-muted',        // sama dengan tombol suara di halaman lain ('1' = senyap)
+    countdownFrom: 3,                    // hitung mundur sebelum kuis dimulai (0 = tanpa hitung mundur)
+    countdownStepMs: 1000,               // jeda tiap angka
+    countdownGoMs: 700                   // lama tulisan "Mulai!"
   };
 
   /* ---------- Bank soal (isi sendiri) ----------
      answer = indeks jawaban benar (0 = A, 1 = B, 2 = C)
-     {nama} otomatis diganti nama maskot/pemain */
-  var QUESTIONS = [
-    {
-      scene: 'Gerbang Semak Duri',
+     {nama} otomatis diganti nama maskot/pemain
+     Soal bawaan di bawah = Hutan Ceria. Dunia lain memakai soal dari MV_WORLD.questions. */
+  var QUESTIONS = WORLD.questions || [
+    { scene: 'Gerbang Semak Duri',
       title: 'Gerbang terkunci oleh dua akar ajaib.',
       story: 'Kumpulkan 4 buah beri merah dan 3 buah beri biru untuk membuka gerbang akar! Berapa total buah beri yang kamu kumpulkan?',
-      nums: [4, 3], op: '+', options: [6, 7, 8], answer: 1
-    },
-    {
-      scene: 'Jembatan Kayu Rapuh',
+      nums: [4, 3], op: '+', options: [6, 7, 8], answer: 1 },
+    { scene: 'Jembatan Kayu Rapuh',
       title: 'Jembatan kurang beberapa bilah papan.',
       story: 'Di ujung jembatan sudah ada 6 papan kayu. Kamu membawa 5 papan tambahan dari tasmu. Berapa jumlah semua papan kayu sekarang?',
-      nums: [6, 5], op: '+', options: [9, 10, 11], answer: 2
-    },
-    {
-      scene: 'Jamur Bercahaya',
+      nums: [6, 5], op: '+', options: [9, 10, 11], answer: 2 },
+    { scene: 'Jamur Bercahaya',
       title: 'Jalan menuju gua sangat gelap, butuh lentera jamur.',
       story: 'Kamu memetik 7 jamur kuning dan 9 jamur hijau untuk membuat obor. Berapa jumlah semua jamur di tasmu?',
-      nums: [7, 9], op: '+', options: [16, 17, 18], answer: 0
-    },
-    {
-      scene: 'Ramuan Peri Hutan',
+      nums: [7, 9], op: '+', options: [16, 17, 18], answer: 0 },
+    { scene: 'Ramuan Peri Hutan',
       title: 'Peri meminta bantuan meracik obat penyembuh.',
       story: 'Masukkan 6 tetes embun pagi, 5 tetes madu, dan 4 tetes air sungai ke kuali. Berapa total ramuan di dalamnya?',
-      nums: [6, 5, 4], op: '+', options: [14, 15, 16], answer: 1
-    },
-    {
-      scene: 'Boss: Golem Kayu Raksasa', boss: true,
+      nums: [6, 5, 4], op: '+', options: [14, 15, 16], answer: 1 },
+    { scene: 'Boss: Golem Kayu Raksasa', boss: true,
       title: 'Golem menjaga portal menuju dunia berikutnya.',
       story: 'Kumpulkan energi untuk menyerang Golem! Seranganmu butuh 7 energi daun, 8 energi batu, dan 5 energi cahaya. Berapa total energi seranganmu?',
-      nums: [7, 8, 5], op: '+', options: [18, 19, 20], answer: 2
-    }
+      nums: [7, 8, 5], op: '+', options: [18, 19, 20], answer: 2 }
   ];
-  // Pengecekan otomatis: jawaban harus sama dengan hasil penjumlahan (cek di Console)
+  // Hasil hitung sesuai operasi (dipakai untuk pengecekan kunci jawaban)
+  function calc(q) {
+    var r = q.nums[0];
+    for (var i = 1; i < q.nums.length; i++) {
+      var n = q.nums[i];
+      if (q.op === '-') r -= n;
+      else if (q.op === '*' || q.op === 'x') r *= n;
+      else if (q.op === '/') r /= n;
+      else r += n;
+    }
+    return r;
+  }
+  // Simbol yang tampil di layar
+  var OP_SYMBOL = { '+': '+', '-': '\u2212', '*': '\u00d7', 'x': '\u00d7', '/': '\u00f7' };
+  function opSym(op) { return OP_SYMBOL[op] || op; }
+  // Pengecekan otomatis: kunci jawaban harus sama dengan hasil hitung (lihat Console)
   $.each(QUESTIONS, function (k, q) {
-    var sum = 0; $.each(q.nums, function (_, n) { sum += n; });
-    if (q.options[q.answer] !== sum) console.warn('Soal ' + (k + 1) + ': kunci jawaban tidak cocok dengan hasil ' + sum);
+    if (q.options[q.answer] !== calc(q)) console.warn('Soal ' + (k + 1) + ': kunci jawaban tidak cocok dengan hasil ' + calc(q));
   });
   var TOTAL = QUESTIONS.length;
   var HEART_SVG = '<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 5 6 5c2 0 3.4 1.1 4.2 2.4h.1C11.1 6.1 12.5 5 14.5 5c3.3 0 5.1 3.4 3.6 6.8C19.5 16.4 12 21 12 21z"/></svg>';
@@ -89,10 +100,8 @@ $(function () {
   var state = {};
 
   function resetState() {
-    state = {
-      i: 0, lives: CFG.lives, correct: 0, results: [], locked: false, paused: false,
-      finished: false, noAfter: {}, score: 0, qStart: 0, seconds: 0, timerId: null, nextId: null
-    };
+    state = { i: 0, lives: CFG.lives, correct: 0, results: [], locked: false, paused: false,
+              finished: false, counting: false, cdN: 0, cdId: null, noAfter: {}, score: 0, qStart: 0, seconds: 0, timerId: null, nextId: null };
   }
 
   /* ---------- Util ---------- */
@@ -125,7 +134,7 @@ $(function () {
     }, 220);
   }
   /* ---------- Efek suara ---------- */
-  var SFX_FILES = { benar: 'true.mp3', salah: 'fail.mp3', menang: 'win.mp3', kalah: 'lose.mp3' };
+  var SFX_FILES = { benar: 'true.mp3', salah: 'fail.mp3', menang: 'win.mp3', kalah: 'lose.mp3', hitung: 'count.mp3', mulai: 'go.mp3' };
   var sfxCache = {};
   function sfxMuted() {
     try { return localStorage.getItem(CFG.muteKey) === '1'; } catch (e) { return false; }
@@ -146,7 +155,7 @@ $(function () {
       try { a.currentTime = 0; } catch (e) { /* abaikan */ }
     });
   }
-  // name: 'benar' | 'salah' | 'menang' | 'kalah' (satu efek pada satu waktu)
+  // name: 'benar' | 'salah' | 'menang' | 'kalah' | 'hitung' | 'mulai' (satu efek pada satu waktu)
   function sfx(name) {
     if (sfxMuted()) return;
     var a = sfxGet(name);
@@ -155,6 +164,39 @@ $(function () {
     try { a.currentTime = 0; } catch (e) { /* abaikan */ }
     var p = a.play();
     if (p && p.catch) p.catch(function () { /* diblokir browser atau file tidak ada: lewati */ });
+  }
+
+  /* ---------- Hitung mundur 3-2-1 ---------- */
+  function showCount(text, isGo) {
+    var $n = $('#cdNum').text(text).toggleClass('go', !!isGo);
+    $n.removeClass('tick');
+    void $n[0].offsetWidth;                         // paksa animasi berulang tiap angka
+    $n.addClass('tick');
+    $('#cdLabel').text(isGo ? '' : 'Bersiaplah!');
+  }
+  function countdownTick() {
+    if (state.cdN > 0) {
+      showCount(state.cdN, false);
+      sfx('hitung');
+      state.cdN--;
+      state.cdId = setTimeout(countdownTick, CFG.countdownStepMs);
+    } else {
+      showCount('Mulai!', true);
+      sfx('mulai');
+      state.cdId = setTimeout(endCountdown, CFG.countdownGoMs);
+    }
+  }
+  function endCountdown() {
+    state.counting = false;
+    $('#countdown').prop('hidden', true);
+    startTimer();                                   // waktu bermain baru berjalan setelah hitung mundur
+  }
+  function beginCountdown() {
+    if (!CFG.countdownFrom) { startTimer(); return; }
+    state.counting = true;
+    state.cdN = CFG.countdownFrom;
+    $('#countdown').prop('hidden', false);
+    countdownTick();
   }
 
   /* ---------- Timer ---------- */
@@ -204,25 +246,25 @@ $(function () {
     $('#qStory').text(q.story.replace(/\{nama\}/g, name));
     var eq = '';
     $.each(q.nums, function (k, n) {
-      eq += (k ? '<span class="eq-op">' + q.op + '</span>' : '') + '<span class="eq-box">' + n + '</span>';
+      eq += (k ? '<span class="eq-op">' + opSym(q.op) + '</span>' : '') + '<span class="eq-box">' + n + '</span>';
     });
     $('#equation').html(eq + '<span class="eq-op">=</span><span class="eq-box eq-blank" id="eqAns">?</span>');
     $('#scene').text(q.scene).toggleClass('boss', !!q.boss);
     $('#levelLabel').text('Level ' + (state.i + 1));
 
     $('#qImg').off('error').on('error', function () { $(this).hide(); })
-      .css('opacity', 1).attr('src', imgSrc(state.i, 'before')).attr('alt', q.title).show();
+              .css('opacity', 1).attr('src', imgSrc(state.i, 'before')).attr('alt', q.title).show();
 
     $('.ans').each(function (k) {
       $(this).removeClass('dim picked right wrong locked').attr('aria-disabled', 'false')
-        .find('.val').text(q.options[k]);
+             .find('.val').text(q.options[k]);
     });
     renderProgress();
   }
 
   /* ---------- Menjawab ---------- */
   function answer(idx) {
-    if (state.locked || state.paused || state.finished) return;
+    if (state.locked || state.paused || state.finished || state.counting) return;
     state.locked = true;
 
     var q = QUESTIONS[state.i], ok = (idx === q.answer), correctVal = q.options[q.answer];
@@ -248,7 +290,7 @@ $(function () {
     $('#qCard').addClass(ok ? 'is-correct' : 'is-wrong');
     $('#fbTitle').text(ok ? 'Jawaban Mu Benar' : 'Jawaban Mu Belum Tepat');
     $('#fbNum').text(correctVal);
-    $('#fbHint').text(ok ? '+' + points.toLocaleString('id-ID') + ' poin' : 'Jawaban yang benar: ' + q.nums.join(' ' + q.op + ' ') + ' = ' + correctVal);
+    $('#fbHint').text(ok ? '+' + points.toLocaleString('id-ID') + ' poin' : 'Jawaban yang benar: ' + q.nums.join(' ' + opSym(q.op) + ' ') + ' = ' + correctVal);
     $('#qFeedback').prop('hidden', false);
 
     renderProgress();
@@ -287,8 +329,8 @@ $(function () {
     var colors = ['#ffd23d', '#ff6fb1', '#5fe3ff', '#b79bff', '#ff9a5a', '#ffffff'], html = '';
     for (var k = 0; k < 36; k++) {
       html += '<span style="--x:' + (Math.random() * 100).toFixed(1) + '%;--c:' + colors[k % colors.length] +
-        ';--d:' + (5 + Math.random() * 5).toFixed(1) + 's;--delay:-' + (Math.random() * 8).toFixed(1) +
-        's;--rot:' + Math.round(360 + Math.random() * 720) + 'deg"></span>';
+              ';--d:' + (5 + Math.random() * 5).toFixed(1) + 's;--delay:-' + (Math.random() * 8).toFixed(1) +
+              's;--rot:' + Math.round(360 + Math.random() * 720) + 'deg"></span>';
     }
     $('#confetti').html(html);
   }
@@ -335,11 +377,9 @@ $(function () {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       $sc.text(state.score.toLocaleString('id-ID'));
     } else {
-      $({ v: 0 }).animate({ v: state.score }, {
-        duration: 1100, easing: 'swing',
+      $({ v: 0 }).animate({ v: state.score }, { duration: 1100, easing: 'swing',
         step: function (v) { $sc.text(Math.round(v).toLocaleString('id-ID')); },
-        complete: function () { $sc.text(state.score.toLocaleString('id-ID')); }
-      });
+        complete: function () { $sc.text(state.score.toLocaleString('id-ID')); } });
     }
 
     if (passed) confetti(); else $('#confetti').empty();
@@ -351,6 +391,7 @@ $(function () {
 
   /* ---------- Mulai / ulang ---------- */
   function start() {
+    if (state.cdId) clearTimeout(state.cdId);
     resetState();
     stopSfx();
     preloadSfx();
@@ -362,17 +403,20 @@ $(function () {
     renderHearts(-1);
     preloadImages();
     renderQuestion();
-    startTimer();
+    $('#countdown').prop('hidden', true);
+    beginCountdown();
   }
 
   /* ---------- Jeda (konfirmasi keluar / tab disembunyikan) ---------- */
   function pause() {
     if (state.finished || state.paused) return;
-    state.paused = true; stopTimer(); clearTimeout(state.nextId); stopSfx();
+    state.paused = true; stopTimer(); clearTimeout(state.nextId); clearTimeout(state.cdId); stopSfx();
   }
   function resume() {
     if (state.finished || !state.paused) return;
-    state.paused = false; startTimer();
+    state.paused = false;
+    if (state.counting) { countdownTick(); return; }   // lanjutkan hitung mundur
+    startTimer();
     if (state.locked) state.nextId = setTimeout(next, 900);
   }
 

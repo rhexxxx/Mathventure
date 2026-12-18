@@ -39,7 +39,10 @@ $(function () {
     afterOnWrong: false,                 // true: gambar "after" tampil juga saat jawaban salah
     soundBase: BODY.getAttribute('data-sounds') || './asset/music/sound/',   // folder efek suara
     sfxVolume: 0.8,
-    muteKey: 'mathventure-muted'         // sama dengan tombol suara di halaman lain ('1' = senyap)
+    muteKey: 'mathventure-muted',        // sama dengan tombol suara di halaman lain ('1' = senyap)
+    countdownFrom: 3,                    // hitung mundur sebelum kuis dimulai (0 = tanpa hitung mundur)
+    countdownStepMs: 1000,               // jeda tiap angka
+    countdownGoMs: 700                   // lama tulisan "Mulai!"
   };
 
   /* ---------- Bank soal (isi sendiri) ----------
@@ -48,36 +51,26 @@ $(function () {
      answer : indeks jawaban benar (0 = A, 1 = B, 2 = C)
      {nama} otomatis diganti nama maskot/pemain */
   var QUESTIONS = [
-    {
-      scene: 'Tabung Oksigen',
+    { scene: 'Tabung Oksigen',
       title: 'Kamu butuh oksigen untuk mulai menyelam.',
       story: 'Tabung selammu berisi 25 gelembung udara. Untuk turun ke dasar, kamu memakai 8 gelembung. Berapa sisa gelembung udaramu?',
-      nums: [25, 8], op: '-', options: [15, 17, 19], answer: 1
-    },
-    {
-      scene: 'Bayi Kura-Kura',
+      nums: [25, 8], op: '-', options: [15, 17, 19], answer: 1 },
+    { scene: 'Bayi Kura-Kura',
       title: 'Bayi kura-kura terpisah dari kelompoknya.',
       story: 'Ada 30 bayi kura-kura yang menetas. Sebanyak 12 bayi sudah berenang ke laut lepas. Berapa bayi kura-kura yang masih di pantai?',
-      nums: [30, 12], op: '-', options: [16, 17, 18], answer: 2
-    },
-    {
-      scene: 'Terowongan Ikan Badut',
+      nums: [30, 12], op: '-', options: [16, 17, 18], answer: 2 },
+    { scene: 'Terowongan Ikan Badut',
       title: 'Jalan tertutup oleh kelompok ikan kecil.',
       story: 'Ada 42 ikan badut di depan terowongan. Jika 16 ikan berenang pergi, berapa ikan yang masih tersisa di sana?',
-      nums: [42, 16], op: '-', options: [26, 34, 36], answer: 0
-    },
-    {
-      scene: 'Ubur-Ubur Listrik',
+      nums: [42, 16], op: '-', options: [26, 34, 36], answer: 0 },
+    { scene: 'Ubur-Ubur Listrik',
       title: 'Menghindari sengatan dengan mematikan daya ubur-ubur.',
       story: 'Ubur-ubur ini punya 55 volt listrik. Serangan jaringmu mengurangi 19 volt, lalu berkurang lagi 10 volt. Berapa sisa listriknya?',
-      nums: [55, 19, 10], op: '-', options: [25, 26, 36], answer: 1
-    },
-    {
-      scene: 'Boss: Kraken', boss: true,
+      nums: [55, 19, 10], op: '-', options: [25, 26, 36], answer: 1 },
+    { scene: 'Boss: Kraken', boss: true,
       title: 'Kraken menjaga gerbang arus menuju daratan tinggi.',
       story: 'Kraken memiliki 80 poin tenaga! Kamu menembakkan 25 gelembung kejut, lalu 30 gelembung lagi. Berapa sisa tenaga Kraken?',
-      nums: [80, 25, 30], op: '-', options: [15, 20, 25], answer: 2
-    }
+      nums: [80, 25, 30], op: '-', options: [15, 20, 25], answer: 2 }
   ];
   // Hasil hitung sesuai operasi (dipakai untuk pengecekan kunci jawaban)
   function calc(q) {
@@ -105,10 +98,8 @@ $(function () {
   var state = {};
 
   function resetState() {
-    state = {
-      i: 0, lives: CFG.lives, correct: 0, results: [], locked: false, paused: false,
-      finished: false, noAfter: {}, score: 0, qStart: 0, seconds: 0, timerId: null, nextId: null
-    };
+    state = { i: 0, lives: CFG.lives, correct: 0, results: [], locked: false, paused: false,
+              finished: false, counting: false, cdN: 0, cdId: null, noAfter: {}, score: 0, qStart: 0, seconds: 0, timerId: null, nextId: null };
   }
 
   /* ---------- Util ---------- */
@@ -141,7 +132,7 @@ $(function () {
     }, 220);
   }
   /* ---------- Efek suara ---------- */
-  var SFX_FILES = { benar: 'true.mp3', salah: 'fail.mp3', menang: 'win.mp3', kalah: 'lose.mp3' };
+  var SFX_FILES = { benar: 'true.mp3', salah: 'fail.mp3', menang: 'win.mp3', kalah: 'lose.mp3', hitung: 'count.mp3', mulai: 'go.mp3' };
   var sfxCache = {};
   function sfxMuted() {
     try { return localStorage.getItem(CFG.muteKey) === '1'; } catch (e) { return false; }
@@ -162,7 +153,7 @@ $(function () {
       try { a.currentTime = 0; } catch (e) { /* abaikan */ }
     });
   }
-  // name: 'benar' | 'salah' | 'menang' | 'kalah' (satu efek pada satu waktu)
+  // name: 'benar' | 'salah' | 'menang' | 'kalah' | 'hitung' | 'mulai' (satu efek pada satu waktu)
   function sfx(name) {
     if (sfxMuted()) return;
     var a = sfxGet(name);
@@ -171,6 +162,39 @@ $(function () {
     try { a.currentTime = 0; } catch (e) { /* abaikan */ }
     var p = a.play();
     if (p && p.catch) p.catch(function () { /* diblokir browser atau file tidak ada: lewati */ });
+  }
+
+  /* ---------- Hitung mundur 3-2-1 ---------- */
+  function showCount(text, isGo) {
+    var $n = $('#cdNum').text(text).toggleClass('go', !!isGo);
+    $n.removeClass('tick');
+    void $n[0].offsetWidth;                         // paksa animasi berulang tiap angka
+    $n.addClass('tick');
+    $('#cdLabel').text(isGo ? '' : 'Bersiaplah!');
+  }
+  function countdownTick() {
+    if (state.cdN > 0) {
+      showCount(state.cdN, false);
+      sfx('hitung');
+      state.cdN--;
+      state.cdId = setTimeout(countdownTick, CFG.countdownStepMs);
+    } else {
+      showCount('Mulai!', true);
+      sfx('mulai');
+      state.cdId = setTimeout(endCountdown, CFG.countdownGoMs);
+    }
+  }
+  function endCountdown() {
+    state.counting = false;
+    $('#countdown').prop('hidden', true);
+    startTimer();                                   // waktu bermain baru berjalan setelah hitung mundur
+  }
+  function beginCountdown() {
+    if (!CFG.countdownFrom) { startTimer(); return; }
+    state.counting = true;
+    state.cdN = CFG.countdownFrom;
+    $('#countdown').prop('hidden', false);
+    countdownTick();
   }
 
   /* ---------- Timer ---------- */
@@ -227,18 +251,18 @@ $(function () {
     $('#levelLabel').text('Level ' + (state.i + 1));
 
     $('#qImg').off('error').on('error', function () { $(this).hide(); })
-      .css('opacity', 1).attr('src', imgSrc(state.i, 'before')).attr('alt', q.title).show();
+              .css('opacity', 1).attr('src', imgSrc(state.i, 'before')).attr('alt', q.title).show();
 
     $('.ans').each(function (k) {
       $(this).removeClass('dim picked right wrong locked').attr('aria-disabled', 'false')
-        .find('.val').text(q.options[k]);
+             .find('.val').text(q.options[k]);
     });
     renderProgress();
   }
 
   /* ---------- Menjawab ---------- */
   function answer(idx) {
-    if (state.locked || state.paused || state.finished) return;
+    if (state.locked || state.paused || state.finished || state.counting) return;
     state.locked = true;
 
     var q = QUESTIONS[state.i], ok = (idx === q.answer), correctVal = q.options[q.answer];
@@ -303,8 +327,8 @@ $(function () {
     var colors = ['#ffd23d', '#ff6fb1', '#5fe3ff', '#b79bff', '#ff9a5a', '#ffffff'], html = '';
     for (var k = 0; k < 36; k++) {
       html += '<span style="--x:' + (Math.random() * 100).toFixed(1) + '%;--c:' + colors[k % colors.length] +
-        ';--d:' + (5 + Math.random() * 5).toFixed(1) + 's;--delay:-' + (Math.random() * 8).toFixed(1) +
-        's;--rot:' + Math.round(360 + Math.random() * 720) + 'deg"></span>';
+              ';--d:' + (5 + Math.random() * 5).toFixed(1) + 's;--delay:-' + (Math.random() * 8).toFixed(1) +
+              's;--rot:' + Math.round(360 + Math.random() * 720) + 'deg"></span>';
     }
     $('#confetti').html(html);
   }
@@ -351,11 +375,9 @@ $(function () {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       $sc.text(state.score.toLocaleString('id-ID'));
     } else {
-      $({ v: 0 }).animate({ v: state.score }, {
-        duration: 1100, easing: 'swing',
+      $({ v: 0 }).animate({ v: state.score }, { duration: 1100, easing: 'swing',
         step: function (v) { $sc.text(Math.round(v).toLocaleString('id-ID')); },
-        complete: function () { $sc.text(state.score.toLocaleString('id-ID')); }
-      });
+        complete: function () { $sc.text(state.score.toLocaleString('id-ID')); } });
     }
 
     if (passed) confetti(); else $('#confetti').empty();
@@ -367,6 +389,7 @@ $(function () {
 
   /* ---------- Mulai / ulang ---------- */
   function start() {
+    if (state.cdId) clearTimeout(state.cdId);
     resetState();
     stopSfx();
     preloadSfx();
@@ -378,17 +401,20 @@ $(function () {
     renderHearts(-1);
     preloadImages();
     renderQuestion();
-    startTimer();
+    $('#countdown').prop('hidden', true);
+    beginCountdown();
   }
 
   /* ---------- Jeda (konfirmasi keluar / tab disembunyikan) ---------- */
   function pause() {
     if (state.finished || state.paused) return;
-    state.paused = true; stopTimer(); clearTimeout(state.nextId); stopSfx();
+    state.paused = true; stopTimer(); clearTimeout(state.nextId); clearTimeout(state.cdId); stopSfx();
   }
   function resume() {
     if (state.finished || !state.paused) return;
-    state.paused = false; startTimer();
+    state.paused = false;
+    if (state.counting) { countdownTick(); return; }   // lanjutkan hitung mundur
+    startTimer();
     if (state.locked) state.nextId = setTimeout(next, 900);
   }
 
