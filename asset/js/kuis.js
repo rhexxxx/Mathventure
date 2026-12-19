@@ -27,26 +27,36 @@ $(function () {
     hutan_ceria: {
       topic: 'Penjumlahan',
       questions: [
-        { scene: 'Gerbang Semak Duri',
+        {
+          scene: 'Gerbang Semak Duri',
           title: 'Gerbang terkunci oleh dua akar ajaib.',
           story: 'Kumpulkan 4 buah beri merah dan 3 buah beri biru untuk membuka gerbang akar! Berapa total buah beri yang kamu kumpulkan?',
-          nums: [4, 3], op: '+', options: [6, 7, 8], answer: 1 },
-        { scene: 'Jembatan Kayu Rapuh',
+          nums: [4, 3], op: '+', options: [6, 7, 8], answer: 1
+        },
+        {
+          scene: 'Jembatan Kayu Rapuh',
           title: 'Jembatan kurang beberapa bilah papan.',
           story: 'Di ujung jembatan sudah ada 6 papan kayu. Kamu membawa 5 papan tambahan dari tasmu. Berapa jumlah semua papan kayu sekarang?',
-          nums: [6, 5], op: '+', options: [9, 10, 11], answer: 2 },
-        { scene: 'Jamur Bercahaya',
+          nums: [6, 5], op: '+', options: [9, 10, 11], answer: 2
+        },
+        {
+          scene: 'Jamur Bercahaya',
           title: 'Jalan menuju gua sangat gelap, butuh lentera jamur.',
           story: 'Kamu memetik 7 jamur kuning dan 9 jamur hijau untuk membuat obor. Berapa jumlah semua jamur di tasmu?',
-          nums: [7, 9], op: '+', options: [16, 17, 18], answer: 0 },
-        { scene: 'Ramuan Peri Hutan',
+          nums: [7, 9], op: '+', options: [16, 17, 18], answer: 0
+        },
+        {
+          scene: 'Ramuan Peri Hutan',
           title: 'Peri meminta bantuan meracik obat penyembuh.',
           story: 'Masukkan 6 tetes embun pagi, 5 tetes madu, dan 4 tetes air sungai ke kuali. Berapa total ramuan di dalamnya?',
-          nums: [6, 5, 4], op: '+', options: [14, 15, 16], answer: 1 },
-        { scene: 'Boss: Golem Kayu Raksasa', boss: true,
+          nums: [6, 5, 4], op: '+', options: [14, 15, 16], answer: 1
+        },
+        {
+          scene: 'Boss: Golem Kayu Raksasa', boss: true,
           title: 'Golem menjaga portal menuju dunia berikutnya.',
           story: 'Kumpulkan energi untuk menyerang Golem! Seranganmu butuh 7 energi daun, 8 energi batu, dan 5 energi cahaya. Berapa total energi seranganmu?',
-          nums: [7, 8, 5], op: '+', options: [18, 19, 20], answer: 2 }
+          nums: [7, 8, 5], op: '+', options: [18, 19, 20], answer: 2
+        }
       ]
     },
 
@@ -54,26 +64,36 @@ $(function () {
     laut_ajaib: {
       topic: 'Pengurangan',
       questions: [
-        { scene: 'Tabung Oksigen',
+        {
+          scene: 'Tabung Oksigen',
           title: 'Kamu butuh oksigen untuk mulai menyelam.',
           story: 'Tabung selammu berisi 25 gelembung udara. Untuk turun ke dasar, kamu memakai 8 gelembung. Berapa sisa gelembung udaramu?',
-          nums: [25, 8], op: '-', options: [15, 17, 19], answer: 1 },
-        { scene: 'Bayi Kura-Kura',
+          nums: [25, 8], op: '-', options: [15, 17, 19], answer: 1
+        },
+        {
+          scene: 'Bayi Kura-Kura',
           title: 'Bayi kura-kura terpisah dari kelompoknya.',
           story: 'Ada 30 bayi kura-kura yang menetas. Sebanyak 12 bayi sudah berenang ke laut lepas. Berapa bayi kura-kura yang masih di pantai?',
-          nums: [30, 12], op: '-', options: [16, 17, 18], answer: 2 },
-        { scene: 'Terowongan Ikan Badut',
+          nums: [30, 12], op: '-', options: [16, 17, 18], answer: 2
+        },
+        {
+          scene: 'Terowongan Ikan Badut',
           title: 'Jalan tertutup oleh kelompok ikan kecil.',
           story: 'Ada 42 ikan badut di depan terowongan. Jika 16 ikan berenang pergi, berapa ikan yang masih tersisa di sana?',
-          nums: [42, 16], op: '-', options: [26, 34, 36], answer: 0 },
-        { scene: 'Ubur-Ubur Listrik',
+          nums: [42, 16], op: '-', options: [26, 34, 36], answer: 0
+        },
+        {
+          scene: 'Ubur-Ubur Listrik',
           title: 'Menghindari sengatan dengan mematikan daya ubur-ubur.',
           story: 'Ubur-ubur ini punya 55 volt listrik. Serangan jaringmu mengurangi 19 volt, lalu berkurang lagi 10 volt. Berapa sisa listriknya?',
-          nums: [55, 19, 10], op: '-', options: [25, 26, 36], answer: 1 },
-        { scene: 'Boss: Kraken', boss: true,
+          nums: [55, 19, 10], op: '-', options: [25, 26, 36], answer: 1
+        },
+        {
+          scene: 'Boss: Kraken', boss: true,
           title: 'Kraken menjaga gerbang arus menuju daratan tinggi.',
           story: 'Kraken memiliki 80 poin tenaga! Kamu menembakkan 25 gelembung kejut, lalu 30 gelembung lagi. Berapa sisa tenaga Kraken?',
-          nums: [80, 25, 30], op: '-', options: [15, 20, 25], answer: 2 }
+          nums: [80, 25, 30], op: '-', options: [15, 20, 25], answer: 2
+        }
       ]
     },
 
@@ -81,26 +101,36 @@ $(function () {
     gunung_hebat: {
       topic: 'Perkalian',
       questions: [
-        { scene: 'Kaki Gunung Berbatu',
+        {
+          scene: 'Kaki Gunung Berbatu',
           title: 'Kamu menyusun batu pijakan untuk mulai mendaki.',
           story: 'Ada 3 tumpukan batu di jalur pendakian. Setiap tumpukan berisi 2 batu besar. Berapa jumlah semua batu itu?',
-          nums: [3, 2], op: '*', options: [5, 6, 8], answer: 1 },
-        { scene: 'Kambing Gunung Lapar',
+          nums: [3, 2], op: '*', options: [5, 6, 8], answer: 1
+        },
+        {
+          scene: 'Kambing Gunung Lapar',
           title: 'Kambing gunung menghalangi jalan setapak yang sempit.',
           story: 'Kamu bertemu 4 ekor kambing gunung. Setiap kambing minta diberi 3 ikat rumput segar. Berapa ikat rumput yang kamu butuhkan?',
-          nums: [4, 3], op: '*', options: [7, 10, 12], answer: 2 },
-        { scene: 'Elang Pembawa Kunci',
+          nums: [4, 3], op: '*', options: [7, 10, 12], answer: 2
+        },
+        {
+          scene: 'Elang Pembawa Kunci',
           title: 'Sarang elang berada di tebing tinggi.',
           story: 'Ada 5 sarang elang di puncak tebing. Di setiap sarang terdapat 3 butir telur emas. Berapa total telur emas semuanya?',
-          nums: [5, 3], op: '*', options: [15, 18, 20], answer: 0 },
-        { scene: 'Api Unggun Perkemahan',
+          nums: [5, 3], op: '*', options: [15, 18, 20], answer: 0
+        },
+        {
+          scene: 'Api Unggun Perkemahan',
           title: 'Suhu gunung sangat dingin, kamu menyalakan api unggun.',
           story: 'Ada 4 tungku api di pos perkemahan. Setiap tungku butuh 5 batang kayu bakar agar menyala hangat. Berapa batang kayu yang diperlukan?',
-          nums: [4, 5], op: '*', options: [16, 20, 25], answer: 1 },
-        { scene: 'Boss: Naga Puncak Awan', boss: true,
+          nums: [4, 5], op: '*', options: [16, 20, 25], answer: 1
+        },
+        {
+          scene: 'Boss: Naga Puncak Awan', boss: true,
           title: 'Naga penjaga puncak menguji kekuatanmu sebelum menuju luar angkasa.',
           story: 'Naga memiliki 30 poin pelindung! Kamu menembakkan 5 bola cahaya, dan setiap bola mengurangi 5 poin pelindung. Berapa sisa pelindung Naga?',
-          parts: [30, '-', '(', 5, '*', 5, ')'], options: [5, 20, 25], answer: 0 }
+          parts: [30, '-', '(', 5, '*', 5, ')'], options: [5, 20, 25], answer: 0
+        }
       ]
     },
 
@@ -108,26 +138,36 @@ $(function () {
     luar_angkasa: {
       topic: 'Pembagian',
       questions: [
-        { scene: 'Pangkalan Roket',
+        {
+          scene: 'Pangkalan Roket',
           title: 'Roket-roket di pangkalan kehabisan bahan bakar.',
           story: 'Ada 6 tabung bahan bakar yang harus dibagi rata ke 2 roket. Berapa tabung bahan bakar untuk setiap roket?',
-          nums: [6, 2], op: '/', options: [2, 3, 4], answer: 1 },
-        { scene: 'Alien Pembagi Bintang',
+          nums: [6, 2], op: '/', options: [2, 3, 4], answer: 1
+        },
+        {
+          scene: 'Alien Pembagi Bintang',
           title: 'Tiga alien ramah ingin berbagi bintang kecil.',
           story: 'Ada 12 bintang kecil yang dibagi sama banyak untuk 3 alien. Berapa bintang yang diterima setiap alien?',
-          nums: [12, 3], op: '/', options: [4, 9, 15], answer: 0 },
-        { scene: 'Hujan Meteor',
+          nums: [12, 3], op: '/', options: [4, 9, 15], answer: 0
+        },
+        {
+          scene: 'Hujan Meteor',
           title: 'Meteor jatuh dan membawa kristal energi.',
           story: 'Kamu mengumpulkan 20 kristal energi. Kristal itu dibagi rata ke 4 pesawat. Berapa kristal untuk setiap pesawat?',
-          nums: [20, 4], op: '/', options: [3, 4, 5], answer: 2 },
-        { scene: 'Stasiun Oksigen',
+          nums: [20, 4], op: '/', options: [3, 4, 5], answer: 2
+        },
+        {
+          scene: 'Stasiun Oksigen',
           title: 'Stasiun luar angkasa harus berbagi oksigen.',
           story: 'Stasiun punya 40 tabung oksigen. Tabung itu dibagi rata ke 2 astronot, lalu setiap astronot membaginya untuk 5 hari. Berapa tabung oksigen per hari untuk satu astronot?',
-          nums: [40, 2, 5], op: '/', options: [4, 8, 20], answer: 0 },
-        { scene: 'Boss: Pesawat Induk Alien', boss: true,
+          nums: [40, 2, 5], op: '/', options: [4, 8, 20], answer: 0
+        },
+        {
+          scene: 'Boss: Pesawat Induk Alien', boss: true,
           title: 'Pesawat induk menjaga gerbang menuju galaksi berikutnya.',
           story: 'Pesawat induk punya 24 kristal. Kristal itu dibagi rata ke 4 roket kecil, lalu setiap roket mendapat tambahan 3 kristal. Berapa kristal di setiap roket sekarang?',
-          parts: [24, '/', 4, '+', 3], options: [6, 9, 27], answer: 1 }
+          parts: [24, '/', 4, '+', 3], options: [6, 9, 27], answer: 1
+        }
       ]
     }
   };
@@ -222,8 +262,10 @@ $(function () {
   var state = {};
 
   function resetState() {
-    state = { i: 0, lives: CFG.lives, correct: 0, results: [], locked: false, paused: false,
-              finished: false, counting: false, cdN: 0, cdId: null, noAfter: {}, score: 0, qStart: 0, seconds: 0, timerId: null, nextId: null };
+    state = {
+      i: 0, lives: CFG.lives, correct: 0, results: [], locked: false, paused: false,
+      finished: false, counting: false, cdN: 0, cdId: null, noAfter: {}, score: 0, qStart: 0, seconds: 0, timerId: null, nextId: null
+    };
   }
 
   /* ---------- Util ---------- */
@@ -377,11 +419,11 @@ $(function () {
     $('#levelLabel').text('Level ' + (state.i + 1));
 
     $('#qImg').off('error').on('error', function () { $(this).hide(); })
-              .css('opacity', 1).attr('src', imgSrc(state.i, 'before')).attr('alt', q.title).show();
+      .css('opacity', 1).attr('src', imgSrc(state.i, 'before')).attr('alt', q.title).show();
 
     $('.ans').each(function (k) {
       $(this).removeClass('dim picked right wrong locked').attr('aria-disabled', 'false')
-             .find('.val').text(q.options[k]);
+        .find('.val').text(q.options[k]);
     });
     renderProgress();
   }
@@ -453,8 +495,8 @@ $(function () {
     var colors = ['#ffd23d', '#ff6fb1', '#5fe3ff', '#b79bff', '#ff9a5a', '#ffffff'], html = '';
     for (var k = 0; k < 36; k++) {
       html += '<span style="--x:' + (Math.random() * 100).toFixed(1) + '%;--c:' + colors[k % colors.length] +
-              ';--d:' + (5 + Math.random() * 5).toFixed(1) + 's;--delay:-' + (Math.random() * 8).toFixed(1) +
-              's;--rot:' + Math.round(360 + Math.random() * 720) + 'deg"></span>';
+        ';--d:' + (5 + Math.random() * 5).toFixed(1) + 's;--delay:-' + (Math.random() * 8).toFixed(1) +
+        's;--rot:' + Math.round(360 + Math.random() * 720) + 'deg"></span>';
     }
     $('#confetti').html(html);
   }
@@ -501,9 +543,11 @@ $(function () {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       $sc.text(state.score.toLocaleString('id-ID'));
     } else {
-      $({ v: 0 }).animate({ v: state.score }, { duration: 1100, easing: 'swing',
+      $({ v: 0 }).animate({ v: state.score }, {
+        duration: 1100, easing: 'swing',
         step: function (v) { $sc.text(Math.round(v).toLocaleString('id-ID')); },
-        complete: function () { $sc.text(state.score.toLocaleString('id-ID')); } });
+        complete: function () { $sc.text(state.score.toLocaleString('id-ID')); }
+      });
     }
 
     if (passed) confetti(); else $('#confetti').empty();
