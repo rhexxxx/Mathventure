@@ -1,5 +1,5 @@
 /* ==========================================================
-   Alur kuis Mathventure: Luar Angkasa (5 soal, pembagian) - HTML, CSS, JS, jQuery
+   Alur kuis Mathventure: SEMUA DUNIA dalam satu file
    ========================================================== */
 $(function () {
   'use strict';
@@ -14,13 +14,139 @@ $(function () {
   var THEME_BY_WORLD = { hutan_ceria: 'hutan', laut_ajaib: 'laut', gunung_hebat: 'gunung', luar_angkasa: 'angkasa' };
   if (!BODY.getAttribute('data-theme')) BODY.setAttribute('data-theme', THEME_BY_WORLD[WORLD_KEY] || 'hutan');
 
+  /* ---------- Bank soal semua dunia (isi sendiri) ----------
+     Kunci dunia = nama halaman: kuis_laut_ajaib.html -> "laut_ajaib" (atau atribut data-world di <body>)
+     Soal biasa : nums + op, mis. nums: [6, 2], op: '/'  ->  6 : 2
+     Soal campur: parts, mis. [24, '/', 4, '+', 3]  ->  24 : 4 + 3
+     op/operator: '+' | '-' | '*' (kali, atau 'x') | '/' (bagi)
+     answer     : indeks jawaban benar (0 = A, 1 = B, 2 = C)
+     {nama} otomatis diganti nama maskot/pemain */
+  var WORLDS = {
+
+    /* ===== Hutan Ceria (penjumlahan) ===== */
+    hutan_ceria: {
+      topic: 'Penjumlahan',
+      questions: [
+        { scene: 'Gerbang Semak Duri',
+          title: 'Gerbang terkunci oleh dua akar ajaib.',
+          story: 'Kumpulkan 4 buah beri merah dan 3 buah beri biru untuk membuka gerbang akar! Berapa total buah beri yang kamu kumpulkan?',
+          nums: [4, 3], op: '+', options: [6, 7, 8], answer: 1 },
+        { scene: 'Jembatan Kayu Rapuh',
+          title: 'Jembatan kurang beberapa bilah papan.',
+          story: 'Di ujung jembatan sudah ada 6 papan kayu. Kamu membawa 5 papan tambahan dari tasmu. Berapa jumlah semua papan kayu sekarang?',
+          nums: [6, 5], op: '+', options: [9, 10, 11], answer: 2 },
+        { scene: 'Jamur Bercahaya',
+          title: 'Jalan menuju gua sangat gelap, butuh lentera jamur.',
+          story: 'Kamu memetik 7 jamur kuning dan 9 jamur hijau untuk membuat obor. Berapa jumlah semua jamur di tasmu?',
+          nums: [7, 9], op: '+', options: [16, 17, 18], answer: 0 },
+        { scene: 'Ramuan Peri Hutan',
+          title: 'Peri meminta bantuan meracik obat penyembuh.',
+          story: 'Masukkan 6 tetes embun pagi, 5 tetes madu, dan 4 tetes air sungai ke kuali. Berapa total ramuan di dalamnya?',
+          nums: [6, 5, 4], op: '+', options: [14, 15, 16], answer: 1 },
+        { scene: 'Boss: Golem Kayu Raksasa', boss: true,
+          title: 'Golem menjaga portal menuju dunia berikutnya.',
+          story: 'Kumpulkan energi untuk menyerang Golem! Seranganmu butuh 7 energi daun, 8 energi batu, dan 5 energi cahaya. Berapa total energi seranganmu?',
+          nums: [7, 8, 5], op: '+', options: [18, 19, 20], answer: 2 }
+      ]
+    },
+
+    /* ===== Laut Ajaib (pengurangan) ===== */
+    laut_ajaib: {
+      topic: 'Pengurangan',
+      questions: [
+        { scene: 'Tabung Oksigen',
+          title: 'Kamu butuh oksigen untuk mulai menyelam.',
+          story: 'Tabung selammu berisi 25 gelembung udara. Untuk turun ke dasar, kamu memakai 8 gelembung. Berapa sisa gelembung udaramu?',
+          nums: [25, 8], op: '-', options: [15, 17, 19], answer: 1 },
+        { scene: 'Bayi Kura-Kura',
+          title: 'Bayi kura-kura terpisah dari kelompoknya.',
+          story: 'Ada 30 bayi kura-kura yang menetas. Sebanyak 12 bayi sudah berenang ke laut lepas. Berapa bayi kura-kura yang masih di pantai?',
+          nums: [30, 12], op: '-', options: [16, 17, 18], answer: 2 },
+        { scene: 'Terowongan Ikan Badut',
+          title: 'Jalan tertutup oleh kelompok ikan kecil.',
+          story: 'Ada 42 ikan badut di depan terowongan. Jika 16 ikan berenang pergi, berapa ikan yang masih tersisa di sana?',
+          nums: [42, 16], op: '-', options: [26, 34, 36], answer: 0 },
+        { scene: 'Ubur-Ubur Listrik',
+          title: 'Menghindari sengatan dengan mematikan daya ubur-ubur.',
+          story: 'Ubur-ubur ini punya 55 volt listrik. Serangan jaringmu mengurangi 19 volt, lalu berkurang lagi 10 volt. Berapa sisa listriknya?',
+          nums: [55, 19, 10], op: '-', options: [25, 26, 36], answer: 1 },
+        { scene: 'Boss: Kraken', boss: true,
+          title: 'Kraken menjaga gerbang arus menuju daratan tinggi.',
+          story: 'Kraken memiliki 80 poin tenaga! Kamu menembakkan 25 gelembung kejut, lalu 30 gelembung lagi. Berapa sisa tenaga Kraken?',
+          nums: [80, 25, 30], op: '-', options: [15, 20, 25], answer: 2 }
+      ]
+    },
+
+    /* ===== Gunung Hebat (perkalian) ===== */
+    gunung_hebat: {
+      topic: 'Perkalian',
+      questions: [
+        { scene: 'Kaki Gunung Berbatu',
+          title: 'Kamu menyusun batu pijakan untuk mulai mendaki.',
+          story: 'Ada 3 tumpukan batu di jalur pendakian. Setiap tumpukan berisi 2 batu besar. Berapa jumlah semua batu itu?',
+          nums: [3, 2], op: '*', options: [5, 6, 8], answer: 1 },
+        { scene: 'Kambing Gunung Lapar',
+          title: 'Kambing gunung menghalangi jalan setapak yang sempit.',
+          story: 'Kamu bertemu 4 ekor kambing gunung. Setiap kambing minta diberi 3 ikat rumput segar. Berapa ikat rumput yang kamu butuhkan?',
+          nums: [4, 3], op: '*', options: [7, 10, 12], answer: 2 },
+        { scene: 'Elang Pembawa Kunci',
+          title: 'Sarang elang berada di tebing tinggi.',
+          story: 'Ada 5 sarang elang di puncak tebing. Di setiap sarang terdapat 3 butir telur emas. Berapa total telur emas semuanya?',
+          nums: [5, 3], op: '*', options: [15, 18, 20], answer: 0 },
+        { scene: 'Api Unggun Perkemahan',
+          title: 'Suhu gunung sangat dingin, kamu menyalakan api unggun.',
+          story: 'Ada 4 tungku api di pos perkemahan. Setiap tungku butuh 5 batang kayu bakar agar menyala hangat. Berapa batang kayu yang diperlukan?',
+          nums: [4, 5], op: '*', options: [16, 20, 25], answer: 1 },
+        { scene: 'Boss: Naga Puncak Awan', boss: true,
+          title: 'Naga penjaga puncak menguji kekuatanmu sebelum menuju luar angkasa.',
+          story: 'Naga memiliki 30 poin pelindung! Kamu menembakkan 5 bola cahaya, dan setiap bola mengurangi 5 poin pelindung. Berapa sisa pelindung Naga?',
+          parts: [30, '-', '(', 5, '*', 5, ')'], options: [5, 20, 25], answer: 0 }
+      ]
+    },
+
+    /* ===== Luar Angkasa (pembagian) ===== */
+    luar_angkasa: {
+      topic: 'Pembagian',
+      questions: [
+        { scene: 'Pangkalan Roket',
+          title: 'Roket-roket di pangkalan kehabisan bahan bakar.',
+          story: 'Ada 6 tabung bahan bakar yang harus dibagi rata ke 2 roket. Berapa tabung bahan bakar untuk setiap roket?',
+          nums: [6, 2], op: '/', options: [2, 3, 4], answer: 1 },
+        { scene: 'Alien Pembagi Bintang',
+          title: 'Tiga alien ramah ingin berbagi bintang kecil.',
+          story: 'Ada 12 bintang kecil yang dibagi sama banyak untuk 3 alien. Berapa bintang yang diterima setiap alien?',
+          nums: [12, 3], op: '/', options: [4, 9, 15], answer: 0 },
+        { scene: 'Hujan Meteor',
+          title: 'Meteor jatuh dan membawa kristal energi.',
+          story: 'Kamu mengumpulkan 20 kristal energi. Kristal itu dibagi rata ke 4 pesawat. Berapa kristal untuk setiap pesawat?',
+          nums: [20, 4], op: '/', options: [3, 4, 5], answer: 2 },
+        { scene: 'Stasiun Oksigen',
+          title: 'Stasiun luar angkasa harus berbagi oksigen.',
+          story: 'Stasiun punya 40 tabung oksigen. Tabung itu dibagi rata ke 2 astronot, lalu setiap astronot membaginya untuk 5 hari. Berapa tabung oksigen per hari untuk satu astronot?',
+          nums: [40, 2, 5], op: '/', options: [4, 8, 20], answer: 0 },
+        { scene: 'Boss: Pesawat Induk Alien', boss: true,
+          title: 'Pesawat induk menjaga gerbang menuju galaksi berikutnya.',
+          story: 'Pesawat induk punya 24 kristal. Kristal itu dibagi rata ke 4 roket kecil, lalu setiap roket mendapat tambahan 3 kristal. Berapa kristal di setiap roket sekarang?',
+          parts: [24, '/', 4, '+', 3], options: [6, 9, 27], answer: 1 }
+      ]
+    }
+  };
+
+  // Data dunia yang aktif (MV_WORLD = cara lama lewat file soal terpisah, masih didukung)
+  var DATA = window.MV_WORLD || WORLDS[WORLD_KEY];
+  if (!DATA) {
+    console.warn('Dunia "' + WORLD_KEY + '" tidak ada di WORLDS. Memakai hutan_ceria. Cek nama halaman atau data-world.');
+    DATA = WORLDS.hutan_ceria;
+  }
+  var QUESTIONS = DATA.questions;
+
   /* ---------- Pengaturan ---------- */
   var CFG = {
     // Kunci dunia diambil dari nama halaman: kuis_laut_ajaib.html -> "laut_ajaib".
     // Bisa ditimpa lewat atribut di <body>: data-world, data-world-name, data-topic, data-images
     worldKey: WORLD_KEY,
     worldName: BODY.getAttribute('data-world-name') || titleCase(WORLD_KEY),
-    topic: BODY.getAttribute('data-topic') || 'Pembagian',
+    topic: BODY.getAttribute('data-topic') || DATA.topic || 'Penjumlahan',
     defaultName: 'Boro',          // dipakai jika nama maskot belum terbaca
     lives: 3,
     feedbackMs: 2200,             // lama tampilan "benar/salah" sebelum lanjut otomatis
@@ -44,35 +170,6 @@ $(function () {
     countdownStepMs: 1000,               // jeda tiap angka
     countdownGoMs: 700                   // lama tulisan "Mulai!"
   };
-
-  /* ---------- Bank soal (isi sendiri) ----------
-     Soal biasa : nums + op, mis. nums: [6, 2], op: '/'  ->  6 : 2
-     Soal campur: parts, mis. [24, '/', 4, '+', 3]  ->  24 : 4 + 3
-     op/operator: '+' | '-' | '*' (kali, atau 'x') | '/' (bagi)
-     answer     : indeks jawaban benar (0 = A, 1 = B, 2 = C)
-     {nama} otomatis diganti nama maskot/pemain */
-  var QUESTIONS = [
-    { scene: 'Pangkalan Roket',
-      title: 'Roket-roket di pangkalan kehabisan bahan bakar.',
-      story: 'Ada 6 tabung bahan bakar yang harus dibagi rata ke 2 roket. Berapa tabung bahan bakar untuk setiap roket?',
-      nums: [6, 2], op: '/', options: [2, 3, 4], answer: 1 },
-    { scene: 'Alien Pembagi Bintang',
-      title: 'Tiga alien ramah ingin berbagi bintang kecil.',
-      story: 'Ada 12 bintang kecil yang dibagi sama banyak untuk 3 alien. Berapa bintang yang diterima setiap alien?',
-      nums: [12, 3], op: '/', options: [4, 9, 15], answer: 0 },
-    { scene: 'Hujan Meteor',
-      title: 'Meteor jatuh dan membawa kristal energi.',
-      story: 'Kamu mengumpulkan 20 kristal energi. Kristal itu dibagi rata ke 4 pesawat. Berapa kristal untuk setiap pesawat?',
-      nums: [20, 4], op: '/', options: [3, 4, 5], answer: 2 },
-    { scene: 'Stasiun Oksigen',
-      title: 'Stasiun luar angkasa harus berbagi oksigen.',
-      story: 'Stasiun punya 40 tabung oksigen. Tabung itu dibagi rata ke 2 astronot, lalu setiap astronot membaginya untuk 5 hari. Berapa tabung oksigen per hari untuk satu astronot?',
-      nums: [40, 2, 5], op: '/', options: [4, 8, 20], answer: 0 },
-    { scene: 'Boss: Pesawat Induk Alien', boss: true,
-      title: 'Pesawat induk menjaga gerbang menuju galaksi berikutnya.',
-      story: 'Pesawat induk punya 24 kristal. Kristal itu dibagi rata ke 4 roket kecil, lalu setiap roket mendapat tambahan 3 kristal. Berapa kristal di setiap roket sekarang?',
-      parts: [24, '/', 4, '+', 3], options: [6, 9, 27], answer: 1 }
-  ];
 
   // Susunan persamaan: soal biasa dari nums + op, soal campur dari parts
   function partsOf(q) {
