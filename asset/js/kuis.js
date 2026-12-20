@@ -256,8 +256,7 @@ $(function () {
     if (q.options[q.answer] !== calc(q)) console.warn('Soal ' + (k + 1) + ': kunci jawaban tidak cocok dengan hasil ' + calc(q));
   });
   var TOTAL = QUESTIONS.length;
-  var HEART_SVG = '<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 5 6 5c2 0 3.4 1.1 4.2 2.4h.1C11.1 6.1 12.5 5 14.5 5c3.3 0 5.1 3.4 3.6 6.8C19.5 16.4 12 21 12 21z"/></svg>';
-
+  var HEART_SVG = '<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2C5.2 15.8 2.2 12.3 2.2 8.6 2.2 5.6 4.5 3.4 7.3 3.4c1.9 0 3.6 1 4.7 2.7 1.1-1.7 2.8-2.7 4.7-2.7 2.8 0 5.1 2.2 5.1 5.2 0 3.7-3 7.2-9.8 12.6z"/><path class="shine" d="M7.4 6.1C5.9 6.4 4.9 7.7 4.9 9.3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>';
   /* ---------- Status ---------- */
   var state = {};
 
