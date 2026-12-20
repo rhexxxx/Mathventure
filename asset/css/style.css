@@ -208,6 +208,13 @@ button:focus-visible {
   flex-direction: column;
   align-items: stretch;
   gap: 18px;
+
+  /* tetap di tempat saat halaman di-scroll */
+  position: sticky;
+  top: 70px;                    /* sama dengan tinggi .topbar */
+  align-self: flex-start;       /* jangan ditarik setinggi halaman */
+  height: calc(100vh - 70px);   /* setinggi layar di bawah topbar */
+  overflow-y: auto;             /* jaga-jaga di layar yang sangat pendek */
 }
 
 .nav-item {
