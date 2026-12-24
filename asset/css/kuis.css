@@ -80,6 +80,11 @@ body.game-page[data-theme="gunung"] {
 body.game-page[data-theme="gunung"] .companion-avatar {
   background: #fee5bd;
 }
+/* ===== Warna Meta Row: Gunung Hebat ===== */
+body.game-page[data-theme="gunung"] .meta-row .world-label,
+body.game-page[data-theme="gunung"] .meta-row .level-label {
+  color: #ffffff;
+}
 
 /* Luar Angkasa */
 body.game-page[data-theme="angkasa"] {
